@@ -17,3 +17,5 @@ nibiru-loadtest-result.json
 
 .telegram_token
 .anthropic_key
+.vercel
+.env*
