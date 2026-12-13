@@ -1,0 +1,86 @@
+﻿Nr. comandă;Data comenzii;Cod bilet;Tip bilet;Preț (EUR);Titular;Data nașterii;Cumpărător;Status
+BP26-0000085;30.11.2025 13:55;260000000186;General Access;165,00;Roxana Florea;06.04.1989;Roxana Florea;Rambursat
+BP26-0000971;23.01.2026 08:33;260000002137;General Access;165,00;Ștefan Tănase;10.06.1987;Andra Ene;Rambursat
+BP26-0001656;02.03.2026 06:59;260000003644;General Access;179,00;Oana Ene;06.03.1993;Bianca Popescu;Rambursat
+BP26-0002611;07.10.2025 12:13;260000005743;General Access;149,00;Ivan Petrov;03.11.2005;Ivan Petrov;Rambursat
+BP26-0002612;18.02.2026 18:45;260000005747;General Access;165,00;Carmen Moraru;31.12.1991;Iulia Nistor;Rambursat
+BP26-0002642;25.12.2025 08:27;260000005813;General Access;165,00;Andra Popescu;03.01.1982;Sebastian Lupu;Rambursat
+BP26-0003217;20.10.2025 21:48;260000007078;General Access;149,00;Sara Dinu;17.07.1987;Ionuț Cristea;Rambursat
+BP26-0004090;28.10.2025 21:09;260000008997;General Access;149,00;Lukas Weber;23.11.1984;Lukas Weber;Rambursat
+BP26-0004290;30.09.2025 21:58;260000009438;General Access;149,00;Lucian Sandu;04.08.1982;Florin Florea;Rambursat
+BP26-0006183;18.10.2025 21:25;260000013602;General Access;149,00;Sofia Rossi;07.08.1988;Sofia Rossi;Rambursat
+BP26-0006413;29.09.2025 21:09;260000014108;General Access;149,00;Paul Petcu;01.01.2001;Paul Petcu;Rambursat
+BP26-0006446;30.09.2025 11:08;260000014181;General Access;149,00;Bianca Munteanu;31.05.2005;Radu Avram;Rambursat
+BP26-0007653;11.02.2026 17:37;260000016836;General Access;165,00;Alina Pop;28.04.1994;Alina Pop;Rambursat
+BP26-0008116;02.03.2026 20:57;260000017854;General Access;179,00;Mihai Preda;20.02.2002;Mihai Preda;Rambursat
+BP26-0008358;16.09.2025 14:47;260000018387;General Access;149,00;Lucian Neagu;28.05.2002;Lucian Neagu;Rambursat
+BP26-0011186;30.04.2026 04:02;260000024609;General Access;179,00;Mihai Popescu;03.09.2004;Denisa Stan;Rambursat
+BP26-0012069;08.05.2026 09:50;260000026551;General Access;179,00;Dimitar Georgiev;11.04.1998;Dimitar Georgiev;Rambursat
+BP26-0012258;21.09.2025 05:46;260000026968;General Access;149,00;Radu Văduva;17.04.1977;Victor Petcu;Rambursat
+BP26-0012444;19.09.2025 08:41;260000027377;General Access;149,00;Radu Dinu;07.02.1994;Carmen Barbu;Rambursat
+BP26-0012477;08.03.2026 19:40;260000027448;General Access;179,00;Denisa Enache;05.07.1990;Denisa Enache;Rambursat
+BP26-0012655;15.06.2026 01:01;260000027841;General Access;179,00;Sara Surdu;25.03.1984;Ionuț Nistor;Rambursat
+BP26-0014282;26.10.2025 09:13;260000031420;General Access;149,00;Andra Preda;31.08.1977;Sofia Rossi;Rambursat
+BP26-0014403;26.02.2026 18:23;260000031687;General Access;165,00;Roxana Sandu;26.02.1991;Andrei Văduva;Rambursat
+BP26-0014496;25.06.2026 12:13;260000031890;General Access;179,00;Ionuț Ilie;12.04.1979;Ionuț Ilie;Rambursat
+BP26-0014601;05.07.2026 16:09;260000032121;General Access;179,00;Alina Popa;17.02.2001;Alina Popa;Rambursat
+BP26-0015303;05.02.2026 05:17;260000033666;General Access;165,00;Adrian Pop;25.03.1987;Denisa Sandu;Rambursat
+BP26-0016374;15.09.2025 21:40;260000036022;General Access;149,00;Bianca Moldovan;07.12.1993;Ionuț Cristea;Rambursat
+BP26-0017741;08.12.2025 15:48;260000039030;General Access;165,00;Paul Nistor;08.11.1990;Darius Toma;Rambursat
+BP26-0017945;15.10.2025 15:35;260000039479;General Access;149,00;Roxana Preda;02.02.1977;Lena Fischer;Rambursat
+BP26-0020176;14.10.2025 12:26;260000044387;General Access;149,00;Carmen Cristea;01.01.2002;Florin Lazăr;Rambursat
+BP26-0020916;23.09.2025 15:28;260000046014;General Access;149,00;Luca Stan;04.09.2005;Luca Stan;Rambursat
+BP26-0021072;29.11.2025 08:25;260000046357;General Access;165,00;Diana Moldovan;10.01.1977;Diana Moldovan;Rambursat
+BP26-0021300;26.11.2025 17:24;260000046858;General Access;165,00;Nikola Jovanović;26.02.1984;Nikola Jovanović;Rambursat
+BP26-0021344;28.06.2026 09:53;260000046956;General Access;179,00;Larisa Pop;23.12.2000;Maria Lazăr;Rambursat
+BP26-0022267;14.02.2026 23:40;260000048987;General Access;165,00;Matei Lupu;24.09.1983;Lukas Weber;Rambursat
+BP26-0022390;23.01.2026 18:40;260000049257;General Access;165,00;Vlad Văduva;19.01.2000;Bianca Moraru;Rambursat
+BP26-0023418;22.09.2025 02:51;260000051518;General Access;149,00;Maria Manole;26.08.2004;Maria Manole;Rambursat
+BP26-0023628;03.01.2026 00:42;260000051981;General Access;165,00;Bianca Marin;30.05.1999;Radu Dinu;Rambursat
+BP26-0025394;29.09.2025 14:18;260000055866;General Access;149,00;Darius Văduva;01.09.1992;Ionuț Cristea;Rambursat
+BP26-0025867;19.10.2025 13:32;260000056907;General Access;149,00;Carmen Neagu;06.03.1993;Mihai Dumitru;Rambursat
+BP26-0025934;21.05.2026 15:13;260000057054;General Access;179,00;Ilinca Enache;07.11.1982;Larisa Gheorghe;Rambursat
+BP26-0026567;11.11.2025 19:34;260000058446;General Access;165,00;Bianca Chiriac;18.09.1989;Bianca Chiriac;Rambursat
+BP26-0027010;06.05.2026 21:05;260000059421;General Access;179,00;Florin Popescu;06.03.1977;Elif Yılmaz;Rambursat
+BP26-0028023;02.02.2026 21:31;260000061649;General Access;165,00;Ilinca Dinu;09.09.1994;Ilinca Dinu;Rambursat
+BP26-0028584;23.11.2025 18:57;260000062884;General Access;165,00;Andrei Manole;22.09.1983;Roxana Popescu;Rambursat
+BP26-0029150;29.06.2026 13:51;260000064128;General Access;179,00;Elif Yılmaz;18.01.1977;Elif Yılmaz;Rambursat
+BP26-0029243;27.10.2025 23:16;260000064333;General Access;149,00;Eduard Enache;08.09.1986;Eduard Enache;Rambursat
+BP26-0030212;21.01.2026 08:28;260000066464;General Access;165,00;Răzvan Iordache;28.08.1982;Răzvan Iordache;Rambursat
+BP26-0030547;19.09.2025 02:47;260000067203;General Access;149,00;Elena Surdu;09.01.1987;Alexandru Oprea;Rambursat
+BP26-0031759;22.11.2025 17:19;260000069868;General Access;165,00;Lucian Petcu;14.08.1989;Lucian Petcu;Rambursat
+BP26-0033276;12.12.2025 02:40;260000073206;General Access;165,00;Răzvan Dinu;26.06.1984;Roxana Zamfir;Rambursat
+BP26-0033440;18.01.2026 20:50;260000073567;General Access;165,00;Adrian Florea;25.01.1988;Radu Stoica;Rambursat
+BP26-0036126;09.11.2025 11:17;260000079475;General Access;165,00;Elif Yılmaz;06.12.1996;Elif Yılmaz;Rambursat
+BP26-0036267;08.10.2025 04:14;260000079786;General Access;149,00;Răzvan Ilie;27.08.2003;Mateusz Wiśniewski;Rambursat
+BP26-0036463;21.04.2026 12:40;260000080217;General Access;179,00;Oana Toma;29.09.1978;Lucian Ilie;Rambursat
+BP26-0037214;10.06.2026 05:16;260000081869;General Access;179,00;Rareș Popescu;03.10.1991;Rareș Popescu;Rambursat
+BP26-0037471;06.10.2025 00:27;260000082435;General Access;149,00;Radu Popa;04.12.1995;Sebastian Popa;Rambursat
+BP26-0037681;21.06.2026 10:18;260000082897;General Access;179,00;Teodora Iordache;07.06.1990;Lucian Lazăr;Rambursat
+BP26-0038602;19.05.2026 17:15;260000084923;General Access;179,00;Denisa Sandu;10.01.2001;Bogdan Moraru;Rambursat
+BP26-0039028;18.09.2025 09:18;260000085859;General Access;149,00;Andrei Ene;27.03.1981;Andrei Ene;Rambursat
+BP26-0039467;16.09.2025 05:48;260000086826;General Access;149,00;Oana Voicu;13.04.1998;Sofia Rossi;Rambursat
+BP26-0040353;25.09.2025 08:22;260000088775;General Access Plus;157,00;Bianca Ilie;18.07.1976;Simona Dobre;Rambursat
+BP26-0043541;03.10.2025 16:37;260000095789;General Access Plus;157,00;Alexandru Iordache;09.07.1995;Diana Florea;Rambursat
+BP26-0046242;13.10.2025 13:00;260000101730;General Access Plus;157,00;Paul Tudor;11.03.1985;Paul Tudor;Rambursat
+BP26-0047447;16.09.2025 09:39;260000104382;General Access Plus;157,00;Georgiana Chiriac;10.11.1991;Andrei Popescu;Rambursat
+BP26-0047763;01.05.2026 04:04;260000105076;General Access Plus;189,00;Alina Tudor;24.12.1998;Alina Tudor;Rambursat
+BP26-0048209;18.12.2025 20:47;260000106059;General Access Plus;174,00;Alexandru Surdu;10.07.2002;Andra Tudor;Rambursat
+BP26-0048341;08.10.2025 01:26;260000106349;General Access Plus;157,00;Tudor Preda;11.11.1983;Eduard Ciobanu;Rambursat
+BP26-0048571;18.01.2026 11:48;260000106855;General Access Plus;174,00;Carmen Sandu;27.02.1985;Rareș Neagu;Rambursat
+BP26-0048728;28.11.2025 04:28;260000107199;General Access Plus;174,00;Hannah Schmidt;04.04.2004;Hannah Schmidt;Rambursat
+BP26-0050908;26.12.2025 01:45;260000111995;General Access Plus;174,00;Iulia Moldovan;12.05.1987;Iulia Moldovan;Rambursat
+BP26-0051656;05.10.2025 02:33;260000113641;Golden Circle;248,00;Darius Ilie;10.12.1990;Darius Ilie;Rambursat
+BP26-0052458;15.09.2025 20:03;260000115406;Golden Circle;248,00;Rareș Florea;01.12.1991;Radu Cristea;Rambursat
+BP26-0052568;24.09.2025 02:39;260000115648;Golden Circle;248,00;Ilinca Lazăr;15.06.1979;Delia Moldovan;Rambursat
+BP26-0053211;27.06.2026 21:44;260000117062;Golden Circle;299,00;Lucian Ene;29.06.1993;Mihai Radu;Rambursat
+BP26-0053311;27.10.2025 08:16;260000117281;Golden Circle;248,00;Ana Toma;23.09.1985;Ana Toma;Rambursat
+BP26-0054017;24.10.2025 02:19;260000118835;Golden Circle;248,00;Delia Mihai;05.09.2002;Chiara Romano;Rambursat
+BP26-0055352;14.02.2026 16:45;260000121772;VIP;275,00;Bianca Popescu;05.02.1978;Ioana Radu;Rambursat
+BP26-0055601;06.07.2026 03:49;260000122318;VIP;299,00;Ana Bălan;09.01.1993;Ana Bălan;Rambursat
+BP26-0055960;16.09.2025 12:15;260000123108;VIP;248,00;Adrian Surdu;19.11.1976;Adrian Surdu;Rambursat
+BP26-0056916;13.12.2025 04:41;260000125211;VIP;275,00;Elena Stoica;10.01.1986;Cristina Enache;Rambursat
+BP26-0057763;05.11.2025 09:49;260000127073;Ultra VIP;367,00;Tomáš Novák;25.03.1997;Tomáš Novák;Rambursat
+BP26-0058028;23.11.2025 16:30;260000127655;Ultra VIP + Golden Circle;514,00;Sara Stoica;30.10.1998;Sara Stoica;Rambursat
+BP26-0058198;12.11.2025 08:14;260000128029;Camping Pass;45,00;Ivan Petrov;12.01.2006;Ivan Petrov;Rambursat
+BP26-0058376;08.06.2026 23:54;260000128421;Camping Pass;49,00;Andrei Gheorghe;28.10.1993;Andra Popa;Rambursat

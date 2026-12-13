@@ -1,0 +1,21 @@
+{
+  "name": "tools",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@electric-sql/pglite": "^0.6.1",
+    "@simplewebauthn/server": "^13.3.3",
+    "esbuild": "^0.28.2",
+    "jsqr": "^1.4.0",
+    "puppeteer-core": "^25.19.0",
+    "qrcode-generator": "^2.0.4"
+  }
+}

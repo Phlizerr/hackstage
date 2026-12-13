@@ -1,0 +1,9 @@
+{
+  "name": "New Horizon · Bilete",
+  "short_name": "New Horizon",
+  "start_url": "/#/",
+  "display": "standalone",
+  "background_color": "#fafaf7",
+  "theme_color": "#fafaf7",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

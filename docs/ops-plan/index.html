@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Festival operations platform plan</title>
+<meta name="claude:search" content="A planning document for turning an event ticketing organizer console into a standalone festival operations platform. It shows a module map, architecture and data diagrams, a season heatmap, a navigation sitemap, low-fidelity wireframes of six screens and a phased roadmap with open decisions. Also called a product expansion plan, wireframe pack or product strategy brief.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fafaf7,#111214);--ink:light-dark(#111214,#f2f1ec);--ink2:light-dark(#3a3b3f,#cfcdc6);--mut:light-dark(#6b6a66,#a3a29c);
+--line:light-dark(#e7e6e1,#2c2d31);--line2:light-dark(#d6d4cc,#3a3b40);--surf:light-dark(#ffffff,#1a1b1e);--sunk:light-dark(#f2f1ec,#212226);
+--sun:#ff5a1f;--sunsoft:light-dark(#ffe9df,#3b2116);--ok:light-dark(#1f9d55,#3fbf75);--bad:light-dark(#d93025,#ff6b5e);--warn:light-dark(#b86e00,#e7a23a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.03em;margin:0 0 14px;font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+h3{font-size:18px;line-height:1.25;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:62ch}
+.mut{color:var(--mut)}.sm{font-size:14px}
+a{color:inherit}
+figure{margin:20px 0 0}figcaption{font-size:14px;color:var(--mut);margin-top:10px;max-width:80ch}
+svg text{font-family:Geist,ui-sans-serif,system-ui,sans-serif}
+
+/* hero */
+.hero{background:#0e0f12;color:#fafaf7}
+.hero .lead{color:#cfcdc6}
+.note{display:inline-block;font-size:13px;color:#cfcdc6;border:1px solid #34353a;border-radius:999px;padding:4px 12px;margin-bottom:18px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:end}
+.asks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.asks li{border-left:3px solid var(--sun);padding:2px 0 2px 12px;color:#e9e7e1;font-size:15.5px}
+.asks b{color:#fff}
+.hero .scroll svg{min-width:720px;width:100%;height:auto;display:block}
+@media(max-width:900px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+.hero .scroll svg{max-width:1100px;margin:0 auto}
+
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+nav.toc a{text-decoration:none;font-size:14px;font-weight:500;color:var(--mut);padding:8px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);background:var(--sunk);outline:none}
+@media(max-width:900px){nav.toc{position:static}}
+
+section{border-bottom:1px solid var(--line)}
+section.alt{background:var(--sunk)}
+.kicker{font-size:14px;color:var(--sun);font-weight:600;margin-bottom:6px}
+
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut);font-weight:500}
+td:first-child{font-weight:600;white-space:nowrap}
+.wrap1 td:first-child{white-space:normal}@media(min-width:601px){.wrap1 td:first-child{width:24%}.wrap1 td{min-width:180px}}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 9px;line-height:1.5;white-space:nowrap}
+.c-built{background:var(--ink);color:var(--bg)}
+.c-ext{border:1.5px solid var(--ink);padding:1px 8px}
+.c-new{background:var(--sun);color:#111214}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:22px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card ul{margin:8px 0 0;padding-left:18px}.card li{margin:3px 0}
+.card.sun{background:var(--sun);color:#111214;border-color:var(--sun)}
+.card.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card .meta{font-size:13.5px;color:var(--mut);margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.card.sun .meta{color:#3a2015;border-color:#0002}
+.card.dark .meta{color:var(--line2);border-color:#fff2}
+
+/* modules */
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:22px}
+.mod{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.mod .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.mod p{margin:0;font-size:15px;color:var(--ink2)}
+.mod dl{margin:4px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}
+.mod dt{color:var(--mut)}.mod dd{margin:0}
+
+/* change path */
+.path{display:grid;grid-template-columns:150px repeat(7,minmax(118px,1fr));min-width:1040px;font-size:13.5px}
+.path>div{padding:10px 10px;border-bottom:1px solid var(--line)}
+.path .st{font-weight:600;font-size:14px;background:var(--ink);color:var(--bg);position:relative;border-bottom:0}
+.path .st:not(.first)::after{content:"";position:absolute;right:-1px;top:0;bottom:0;width:0;border-left:9px solid var(--ink);border-top:21px solid transparent;border-bottom:21px solid transparent;transform:translateX(100%);z-index:1}
+.path .st.last::after{display:none}
+.path .rh{font-weight:600}
+.path .no{color:var(--bad);font-weight:600}.path .yes{color:var(--ok);font-weight:600}
+.path .hit{background:var(--sunsoft)}
+
+/* anchors */
+.anch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
+.anch .a{background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;font-weight:600}
+.anch .a small{display:block;font-weight:400;font-size:13px;opacity:.75}
+.anch ul{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line2);margin-left:16px}
+.anch li{position:relative;padding:12px 0 0}
+.anch li::before{content:"";position:absolute;left:-14px;top:26px;width:12px;border-top:2px solid var(--line2)}
+.anch li span{display:block;font-size:12.5px;color:var(--mut)}
+.anch li b{display:inline-block;background:var(--sun);color:#111214;border-radius:10px;padding:5px 10px;font-weight:600;font-size:14px}
+.anch li b.x{background:var(--surf);color:var(--ink);border:1.5px solid var(--ink)}
+@media(max-width:860px){.anch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.anch{grid-template-columns:minmax(0,1fr)}}
+
+/* heatmap */
+.heat{display:grid;grid-template-columns:200px repeat(6,minmax(84px,1fr));min-width:760px;gap:4px;font-size:14px}
+.heat .h{font-size:13px;color:var(--mut);padding:6px 4px}
+.heat .h b{display:block;color:var(--ink);font-size:14px}
+.heat .r{font-weight:600;padding:10px 4px;display:flex;align-items:center}
+.heat .c{border-radius:8px;min-height:42px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600}
+.l0{background:var(--surf);color:var(--mut);border:1px solid var(--line)}
+.l1{background:color-mix(in srgb,var(--sun) 22%,var(--surf));color:var(--ink)}
+.l2{background:color-mix(in srgb,var(--sun) 55%,var(--surf));color:#111214}
+.l3{background:var(--sun);color:#111214}
+
+/* sitemap */
+.site2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;margin-top:22px}
+.site2 ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.site2 li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:500;font-size:15px}
+.site2 li small{font-size:12.5px;color:var(--mut);font-weight:400;text-align:right}
+.site2 li.n{border-color:var(--sun);background:var(--sunsoft)}
+@media(max-width:760px){.site2{grid-template-columns:minmax(0,1fr)}}
+
+/* wireframes */
+.wfs{display:grid;gap:28px;margin-top:22px}
+.wfh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:10px}
+.wfh h3{margin:0}
+.wf{border:1.5px solid var(--line2);border-radius:14px;background:var(--surf);min-width:860px;overflow:hidden;font-size:13px;line-height:1.4}
+.wf .bar{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--sunk)}
+.wf .bar i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+.wf .bar span{margin-left:10px;color:var(--mut);font-size:12.5px;background:var(--surf);border-radius:6px;padding:2px 10px;flex:1;max-width:420px}
+.wf .body{display:grid;grid-template-columns:168px minmax(0,1fr)}
+.side{border-right:1px solid var(--line);padding:12px 8px;display:flex;flex-direction:column;gap:2px;background:var(--surf)}
+.side .org{font-weight:700;padding:4px 8px 10px;font-size:13.5px}
+.side .g{font-size:12px;color:var(--mut);padding:10px 8px 4px}
+.side a{display:block;text-decoration:none;padding:5px 8px;border-radius:7px;color:var(--ink2)}
+.side a.on{background:var(--ink);color:var(--bg);font-weight:600}
+.side a.nw{position:relative}.side a.nw::after{content:"";position:absolute;right:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--sun)}
+.main{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.ttl{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ttl b{font-size:17px;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs span{padding:4px 10px;border-radius:999px;color:var(--mut);border:1px solid var(--line)}
+.tabs span.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.tabs span.nw{border-color:var(--sun)}
+.btn{display:inline-block;background:var(--sun);color:#111214;font-weight:600;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.btn2{display:inline-block;border:1px solid var(--line2);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px}
+.kpi b{display:block;font-size:20px;letter-spacing:-.02em}
+.kpi .m{height:6px;background:var(--sunk);border-radius:3px;margin-top:6px;overflow:hidden}
+.kpi .m i{display:block;height:100%;background:var(--ink)}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.box h4{margin:0 0 6px;font-size:13.5px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);align-items:center}
+.row:first-of-type{border-top:0}
+.tag{font-size:11.5px;border-radius:999px;padding:1px 7px;background:var(--sunk);color:var(--ink2);white-space:nowrap}
+.tag.s{background:var(--sunsoft);color:var(--ink)}
+.tag.r{background:color-mix(in srgb,var(--bad) 16%,var(--surf));color:var(--ink)}
+.tag.g{background:color-mix(in srgb,var(--ok) 16%,var(--surf));color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.slot{border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:8px;padding:6px 8px;margin-top:6px}
+.slot.on{border-left-color:var(--sun);background:var(--sunsoft)}
+.ck{display:flex;gap:8px;padding:4px 0}
+.ck i{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--line2);flex:none;margin-top:2px}
+.ck i.y{background:var(--ink);border-color:var(--ink)}
+.map{position:relative;height:270px;border:1px solid var(--line);border-radius:10px;background:var(--sunk);overflow:hidden}
+.map div{position:absolute;border:1.5px solid var(--ink2);border-radius:6px;font-size:11.5px;padding:3px 5px;background:var(--surf)}
+.map div.s{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.map div.h{background:var(--sun);color:#111214;border-color:var(--sun)}
+.map div.d{border-style:dashed}
+.barl{display:grid;grid-template-columns:120px minmax(0,1fr) 120px;gap:10px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}
+.barl:first-of-type{border-top:0}
+.track{height:12px;background:var(--sunk);border-radius:6px;position:relative;overflow:hidden}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:6px}
+.track u{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--ink) 30%,var(--sunk));border-radius:6px}
+.track.over i{background:var(--sun)}
+.fun{display:flex;gap:6px;align-items:stretch}
+.fun div{flex:1;border-radius:8px;background:var(--sunk);padding:8px;text-align:center}
+.fun div b{display:block;font-size:17px}
+.fun div:last-child{background:var(--ink);color:var(--bg)}
+.rota{display:grid;grid-template-columns:130px repeat(5,minmax(0,1fr));gap:3px;font-size:12.5px}
+.rota div{padding:6px;border-radius:6px;background:var(--sunk);text-align:center}
+.rota div.hd{background:none;color:var(--mut);font-weight:600}
+.rota div.rl{text-align:left;background:none;font-weight:600}
+.rota div.lo{background:var(--sun);color:#111214;font-weight:600}
+.rota div.ok{background:var(--ink);color:var(--bg)}
+.phone{width:230px;border:2px solid var(--ink);border-radius:30px;padding:12px 10px 16px;background:var(--surf);flex:none}
+.phone .ntch{width:70px;height:6px;border-radius:3px;background:var(--ink);margin:0 auto 12px}
+.phone .big{background:var(--sun);color:#111214;border-radius:14px;padding:14px;text-align:center;font-weight:700;font-size:15px;margin:8px 0}
+.phone .tile{border:1px solid var(--line);border-radius:12px;padding:9px;margin-top:8px}
+.flex{display:flex;gap:16px;align-items:flex-start}
+
+/* docs */
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;margin-top:22px}
+.ba .arr{font-size:34px;color:var(--sun);font-weight:700}
+@media(max-width:700px){.ba{grid-template-columns:minmax(0,1fr)}.ba .arr{transform:rotate(90deg);justify-self:center}}
+.tgw .me{background:var(--sunsoft);border-radius:12px 12px 4px 12px;padding:8px 10px;margin:10px 0 0 auto;max-width:80%;width:fit-content}
+.kb{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:6px;font-size:13px}
+.kb span{background:var(--sunk);border-radius:8px;text-align:center;padding:7px 6px;font-weight:600}
+.dbt{display:grid;grid-template-columns:1.3fr 1fr .9fr .8fr .6fr 1.2fr;gap:8px;padding:8px 0;border-top:1px solid var(--line);align-items:center}
+.dbt:first-child{border-top:0;color:var(--mut);font-size:12.5px}
+/* access */
+.nest div{border:1.5px solid var(--line2);border-radius:14px;padding:10px 12px 12px;margin-top:8px;background:var(--surf)}
+.nest b{font-size:13px;color:var(--mut);font-weight:600;margin-right:6px}
+.nest>.s1{margin-top:12px}.nest .s5{border-color:var(--sun);background:var(--sunsoft)}
+.mx{display:grid;grid-template-columns:170px repeat(9,minmax(74px,1fr));gap:3px;min-width:940px;font-size:13px;margin-top:12px}
+.mx .h{font-size:12.5px;color:var(--mut);font-weight:600;padding:6px 4px;align-self:end}
+.mx .r{font-weight:600;padding:8px 4px}
+.mx .c{border-radius:7px;padding:8px 4px;text-align:center;font-weight:500}
+.lv{border:1.5px solid var(--line2);background:var(--surf)}
+/* slack + telegram mocks */
+.mock2{display:flex;gap:20px;align-items:flex-start;margin-top:26px;flex-wrap:wrap}
+.slk{flex:1 1 420px;background:var(--surf);border:1.5px solid var(--line2);border-radius:14px;padding:4px 16px 14px;font-size:14px}
+.slk .sh{font-weight:700;padding:10px 0;border-bottom:1px solid var(--line)}
+.slk .msg{padding:10px 0;border-bottom:1px solid var(--line)}
+.slk .msg:last-child{border-bottom:0}
+.slk .app{font-size:11px;background:var(--sunk);border-radius:4px;padding:1px 5px;color:var(--mut)}
+.blk{border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:8px;padding:8px 10px;margin-top:8px}
+.bts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:13px}
+.tg{width:270px;font-size:13.5px}
+.bub{background:var(--sunk);border-radius:12px 12px 12px 4px;padding:8px 10px;margin-top:8px}
+.bub.crit{background:var(--sunsoft);border:1px solid var(--sun)}
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.step{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;position:relative}
+.step .n{font-size:13px;color:var(--mut);font-weight:600}
+.step.now{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.step.now .n{color:var(--sun)}
+.step ul{margin:0;padding-left:18px;font-size:14.5px}
+.step .exit{margin-top:auto;font-size:13.5px;border-top:1px solid var(--line);padding-top:8px}
+.step.now .exit{border-color:#fff2}
+@media(max-width:1100px){.road{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}}
+
+/* decisions */
+.dec{display:grid;gap:12px;margin-top:22px}
+.d{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:18px}
+.d .rec{border-left:3px solid var(--sun);padding-left:14px}
+.d .rec b{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:2px}
+@media(max-width:720px){.d{grid-template-columns:minmax(0,1fr)}}
+
+.keep{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.keep span{background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14.5px}
+
+.arch svg,.hero svg{display:block}
+.arch .scroll svg{min-width:760px;width:100%;height:auto}
+
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero band">
+ <div class="in grid">
+  <div>
+   <span class="note">Plan · decisions 12 Dec 2026 · revised 13 Dec after the team's feedback · steps 0–7 built locally</span>
+   <h1>The organizer console becomes UAN, the festival's operating system</h1>
+   <p class="lead">One workspace that runs the whole festival: lineup, site, crew, suppliers, money, show day and the team's documents. Ticketing stays, as one of eight modules on the shared core we already built.</p>
+  </div>
+   <ul class="asks">
+    <li><b>Most of the hard part exists.</b> People, roles, approvals, audit, plan, site map and the assistant are general tools, not ticketing tools.</li>
+    <li><b>Only the organizing team signs in.</b> Artists, suppliers, traders and volunteers are records the team keeps, never users. Every screen and Telegram message shows only what that person may see.</li>
+    <li><b>One home for every document,</b> shared with the right people and teams, one latest version, every change visible.</li>
+    <li><b>The assistant moves into Telegram,</b> where people with the right make decisions that land in the platform, and where alerts arrive.</li>
+   </ul>
+ </div>
+ <div class="in">
+  <figure style="margin:28px 0 0">
+   <div class="scroll">
+   <svg viewBox="0 0 1000 572" role="img" aria-label="Module map: eight festival modules connect to one shared core of people and roles, approvals and rules, audit and alerts, plan and timeline, site map, assistant, and new shared docs and notes. The office workspace, the field app and Telegram sit on top; outside tools connect underneath.">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8d8b85"/></marker></defs>
+    <g font-size="13" fill="#fafaf7">
+     <!-- surfaces -->
+     <g>
+      <rect x="310" y="20" width="120" height="44" rx="22" fill="none" stroke="#fafaf7" stroke-width="1.5"/>
+      <text x="370" y="47" text-anchor="middle" font-weight="600">Office · desktop</text>
+      <rect x="440" y="20" width="120" height="44" rx="22" fill="none" stroke="#fafaf7" stroke-width="1.5"/>
+      <text x="500" y="47" text-anchor="middle" font-weight="600">Field · phone</text>
+      <rect x="570" y="20" width="120" height="44" rx="22" fill="none" stroke="#fafaf7" stroke-width="1.5"/>
+      <text x="630" y="47" text-anchor="middle" font-weight="600">Telegram · bot</text>
+      <g stroke="#8d8b85" stroke-width="1.5">
+       <line x1="370" y1="66" x2="370" y2="146" marker-end="url(#ah)"/>
+       <line x1="500" y1="66" x2="500" y2="146" marker-end="url(#ah)"/>
+       <line x1="630" y1="68" x2="630" y2="146" marker-start="url(#ah)" marker-end="url(#ah)"/>
+      </g>
+      <text x="500" y="108" text-anchor="middle" font-size="12" fill="#a3a29c">organizing team only · same rights everywhere</text>
+     </g>
+     <!-- core -->
+     <rect x="330" y="150" width="340" height="304" rx="18" fill="#1d1e22" stroke="#4a4b50"/>
+     <text x="500" y="180" text-anchor="middle" font-size="16" font-weight="700">Shared core</text>
+     <text x="500" y="199" text-anchor="middle" font-size="12" fill="#a3a29c">built in the console since migration 010</text>
+     <g font-weight="500">
+      <rect x="350" y="214" width="145" height="44" rx="10" fill="#2a2b30"/><text x="422.5" y="241" text-anchor="middle">People &amp; roles</text>
+      <rect x="505" y="214" width="145" height="44" rx="10" fill="#2a2b30"/><text x="577.5" y="241" text-anchor="middle">Approvals &amp; rules</text>
+      <rect x="350" y="268" width="145" height="44" rx="10" fill="#2a2b30"/><text x="422.5" y="295" text-anchor="middle">Audit &amp; alerts</text>
+      <rect x="505" y="268" width="145" height="44" rx="10" fill="#2a2b30"/><text x="577.5" y="295" text-anchor="middle">Plan &amp; timeline</text>
+      <rect x="350" y="322" width="145" height="44" rx="10" fill="#2a2b30"/><text x="422.5" y="349" text-anchor="middle">Site map</text>
+      <rect x="505" y="322" width="145" height="44" rx="10" fill="#2a2b30"/><text x="577.5" y="349" text-anchor="middle">Assistant</text>
+      <rect x="350" y="376" width="300" height="56" rx="10" fill="#ff5a1f"/><text x="500" y="399" text-anchor="middle" fill="#111214" font-weight="700">Docs &amp; notes</text><text x="500" y="419" text-anchor="middle" fill="#111214" font-size="12">New · shared pages and files, versions, history</text>
+     </g>
+     <!-- connectors from modules -->
+     <g stroke="#6b6a66" stroke-width="1.5">
+      <line x1="270" y1="150" x2="330" y2="190"/><line x1="270" y1="230" x2="330" y2="250"/>
+      <line x1="270" y1="310" x2="330" y2="310"/><line x1="270" y1="390" x2="330" y2="370"/>
+      <line x1="730" y1="150" x2="670" y2="190"/><line x1="730" y1="230" x2="670" y2="250"/>
+      <line x1="730" y1="310" x2="670" y2="310"/><line x1="730" y1="390" x2="670" y2="370"/>
+     </g>
+     <!-- left modules -->
+     <g>
+      <rect x="30" y="120" width="240" height="60" rx="12" fill="#fafaf7"/>
+      <text x="46" y="145" fill="#111214" font-size="15" font-weight="700">Ticketing &amp; fans</text>
+      <text x="46" y="166" fill="#3a3b3f" font-size="12">Built · sale, resale, wallet, gate</text>
+      <rect x="30" y="200" width="240" height="60" rx="12" fill="#fafaf7"/>
+      <text x="46" y="225" fill="#111214" font-size="15" font-weight="700">Access &amp; accreditation</text>
+      <text x="46" y="246" fill="#3a3b3f" font-size="12">Built · credentials, gates, shifts</text>
+      <rect x="30.75" y="280.75" width="238.5" height="58.5" rx="12" fill="none" stroke="#fafaf7" stroke-width="1.5"/>
+      <text x="46" y="305" font-size="15" font-weight="700">Workforce &amp; volunteers</text>
+      <text x="46" y="326" fill="#cfcdc6" font-size="12">Extend · gate crew → all crew</text>
+      <rect x="30.75" y="360.75" width="238.5" height="58.5" rx="12" fill="none" stroke="#fafaf7" stroke-width="1.5"/>
+      <text x="46" y="385" font-size="15" font-weight="700">Budget &amp; purchasing</text>
+      <text x="46" y="406" fill="#cfcdc6" font-size="12">Extend · settlement → full budget</text>
+     </g>
+     <!-- right modules -->
+     <g fill="#111214">
+      <rect x="730" y="120" width="240" height="60" rx="12" fill="#ff5a1f"/>
+      <text x="746" y="145" font-size="15" font-weight="700">Lineup &amp; artists</text>
+      <text x="746" y="166" font-size="12">New · booking, advancing, set times</text>
+      <rect x="730" y="200" width="240" height="60" rx="12" fill="#ff5a1f"/>
+      <text x="746" y="225" font-size="15" font-weight="700">Production &amp; site</text>
+      <text x="746" y="246" font-size="12">New · build, deliveries, assets</text>
+      <rect x="730" y="280" width="240" height="60" rx="12" fill="#ff5a1f"/>
+      <text x="746" y="305" font-size="15" font-weight="700">Vendors &amp; partners</text>
+      <text x="746" y="326" font-size="12">New · traders, sponsors</text>
+     </g>
+     <rect x="730.75" y="360.75" width="238.5" height="58.5" rx="12" fill="none" stroke="#fafaf7" stroke-width="1.5"/>
+     <text x="746" y="385" font-size="15" font-weight="700">Show control &amp; safety</text>
+     <text x="746" y="406" fill="#cfcdc6" font-size="12">Extend · gate board → whole site</text>
+     <!-- connectors below -->
+     <line x1="500" y1="456" x2="500" y2="498" stroke="#8d8b85" stroke-width="1.5" stroke-dasharray="4 4"/>
+     <rect x="230" y="500" width="540" height="56" rx="12" fill="none" stroke="#6b6a66" stroke-dasharray="5 5"/>
+     <text x="500" y="523" text-anchor="middle" font-weight="600">Connects to, doesn't build</text>
+     <text x="500" y="543" text-anchor="middle" font-size="12" fill="#a3a29c">accounting &amp; e-Factura · payroll &amp; HR · directory · calendar · outside ticketing</text>
+    </g>
+   </svg>
+   </div>
+   <figcaption style="color:#a3a29c">White modules exist today, outlined ones extend existing work, orange ones are new. Docs sit in the core because every module and team keeps documents.</figcaption>
+  </figure>
+ </div>
+</header>
+
+<nav class="toc" aria-label="Sections"><div class="scroll">
+ <a href="#feedback">Team feedback</a><a href="#capture">Invoices &amp; contracts</a><a href="#edits">Changes &amp; history</a><a href="#today">What existed</a><a href="#boundary">The boundary</a><a href="#modules">Modules</a><a href="#access">Roles &amp; access</a><a href="#docs">Docs</a><a href="#path">Change path</a><a href="#objects">Data</a><a href="#arch">Architecture</a><a href="#chat">Telegram</a><a href="#rules">Build rules</a><a href="#season">Season</a><a href="#nav">Navigation</a><a href="#wireframes">Wireframes</a><a href="#roadmap">Roadmap</a><a href="#decisions">Decisions</a>
+</div></nav>
+
+<section id="feedback" class="band alt">
+ <div class="in">
+  <h2>What the team asked for on 13 December</h2>
+  <p class="lead">The first conversation with someone who would use UAN every day. Money is the centre: each department's budget adding up to one budget, and invoices and contracts that file themselves. Walls between departments matter less; a gate on changing another department's work matters more.</p>
+  <div class="scroll" style="margin-top:18px">
+  <table class="stack wrap1">
+   <thead><tr><th>They said</th><th>What it means in UAN</th><th>Built so far</th><th>Next</th></tr></thead>
+   <tbody>
+    <tr><td>Each department and team on its own, with its own plan, schedule, tasks and budget, over one source of truth</td><td>A department is a top-level team of the edition, with its teams under it. Plan, schedule, budget, invoices, contracts, pages and decisions all hang on a team and add up to the department, then to the edition.</td><td>Teams with leads; a page per team with tasks, a timeline, decisions and pages; budget lines tagged with a department name</td><td>Departments as real records; one department page with its plan, schedule and money; budget lines on teams instead of labels</td></tr>
+    <tr><td>Budgets set once; everyone knows how the money is spent and how much they have</td><td>Finance sets each department's envelope once and the head splits it into lines for its teams. The approved budget stays as the baseline; every later move is a transfer with a reason.</td><td>Lines, orders approved over the line, invoices, paid; totals per line for finance and the line's lead</td><td>Envelopes and roll-up, baseline and transfers; every member sees their department's budget; everyone sees the totals per department</td></tr>
+    <tr><td>Invoices and contracts per department: the documents, reading them, placing them in the budget, the approvals, paid or not</td><td>Every invoice and contract is a record with its file, its team and line, and its state</td><td>Invoices typed in by hand against an order; contracts as pages in a docs database</td><td>Invoice and contract records with their files; paid, unpaid and overdue per department; a calendar of payments due</td></tr>
+    <tr><td>Take a photo of an invoice once; the AI reads it and puts it in the right place</td><td>Claude reads the photo or PDF; the database checks it, matches it to its contract or order, line and team, and starts the approval</td><td>—</td><td>Capture in UAN and in Telegram; reading, checks, matching; an inbox for what can't be placed</td></tr>
+    <tr><td>Seeing other departments is fine; changing their docs or plans without their head is not</td><td>Read wide, change your own. A change to another department's page, plan or budget is a proposal that department's head approves.</td><td>Reading limited to one's teams; editing limited to leads; no way to propose a change</td><td>Open reading; “Propose a change” on pages, plan and budget, approved in UAN or from Telegram</td></tr>
+    <tr><td>A log of changes to documents and decisions</td><td>One history per department, per page and per decision: who changed what, before and after, who approved it</td><td>Page versions with compare and restore; the append-only audit log; decisions as records</td><td>A readable history per department, page and decision, with export</td></tr>
+    <tr><td>WhatsApp is where they talk; Telegram, with its bots, is the next best</td><td>Telegram stays the channel for groups and the bot</td><td>Bot, team groups, notifications with buttons, decisions</td><td>Send an invoice to the bot; ask what's left in the budget; approve change proposals from a message</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section id="capture" class="band">
+ <div class="in">
+  <h2>An invoice is captured once and files itself</h2>
+  <p class="lead">Whoever holds the paper takes a photo, in UAN or in their team's Telegram group, and that is all they do. What can be checked, the database checks. Money moves only through the approvals that already exist.</p>
+  <div class="scroll" style="margin-top:18px">
+   <div class="path" role="table" aria-label="Three documents from capture to payment">
+    <div class="st first" style="background:none;color:var(--mut);font-weight:500">Document</div>
+    <div class="st">Capture</div><div class="st">Read</div><div class="st">Check</div><div class="st">Match</div><div class="st">File</div><div class="st">Approve</div><div class="st last">Pay</div>
+
+    <div class="rh">Invoice with a contract<br><span class="mut sm">Production</span></div>
+    <div>Photo sent in the Production group on Telegram</div><div class="hit">Supplier, tax ID, number, dates, net, VAT, total, IBAN; two fields marked unsure</div><div><span class="yes">Holds</span> · not a duplicate, net + VAT = total, tax ID valid</div><div>Tax ID → LED wall contract → instalment 2 of 3 → line “Screens”</div><div>On the line; the instalment marked invoiced</div><div>The line's lead confirms the delivery from the message</div><div>Finance marks it paid from the bank; on the calendar until then</div>
+
+    <div class="rh">Invoice with nothing behind it<br><span class="mut sm">Bars</span></div>
+    <div>Photo in UAN on a phone</div><div class="hit">The same fields</div><div><span class="yes">Holds</span></div><div><span class="no">No match</span> · new supplier, no order</div><div>“To place” in the Bars inbox, the likeliest line one tap away</div><div>The head picks the line; over the auto limit, finance approves</div><div>As above</div>
+
+    <div class="rh">Contract<br><span class="mut sm">Security</span></div>
+    <div>PDF uploaded to the Security department</div><div class="hit">Parties, value, dates, payment schedule, notice period</div><div>Value against what the line has left</div><div>Line “Security”</div><div>A proposed contract record; a person checks it</div><div>Signing commits the value, through the same approval as an order</div><div>Each instalment waits for its invoice; reminders before it's due</div>
+   </div>
+  </div>
+  <p class="sm mut" style="margin-top:12px">Orange: the only step the AI does. Everything else is the database and the people who approve today.</p>
+  <div class="cols">
+   <div class="card"><h3>What the AI does</h3><ul><li>Reads what is printed on the document, and says where it found each value</li><li>Leaves a value empty when it can't read it, and the sender is asked once</li><li>Proposes a contract record for a person to check</li></ul></div>
+   <div class="card dark"><h3>What it never does</h3><ul><li>Approve, pay or reject</li><li>Change a budget or move money between lines</li><li>Sign or commit a contract</li><li>Make up a value that isn't on the page</li></ul></div>
+   <div class="card"><h3>Where documents come from</h3><ul><li>UAN: the phone's camera, or a PDF upload</li><li>Telegram: a private chat files to your department, a team group to that team</li><li>e-Factura: the XML from the SPV (or its ZIP), read exactly with no AI; later, a forwarding email address and the SPV read directly with the company's certificate</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="edits" class="band alt">
+ <div class="in">
+  <h2>See every department, change only your own</h2>
+  <p class="lead">The team doesn't need walls between departments. It needs a gate on changes, so a mistake in someone else's plan, page or budget can't land without that department's head seeing it first.</p>
+  <div class="cols">
+   <div class="card"><h3>Read wide</h3><ul><li>Everyone on the edition opens every department's page, plan, schedule and team pages, and the budget totals per department</li></ul><div class="meta">Still hidden: private pages, personal data (phones, ID numbers), artists' fees and contract values outside finance and their department.</div></div>
+   <div class="card sun"><h3>Change your own</h3><ul><li>A department's people edit its pages and tasks</li><li>Its head also its budget lines, transfers inside its envelope and its teams</li></ul><div class="meta">Whoever runs the edition and the owner change anything, as today.</div></div>
+   <div class="card dark"><h3>Propose elsewhere</h3><ul><li>In a page, the edit is kept as a suggestion, with the difference shown</li><li>In the plan: a new date, owner or task</li><li>In the budget: a transfer from another line</li></ul><div class="meta">The head approves or declines in UAN or from Telegram; the change applies with both names in the history.</div></div>
+  </div>
+  <h3 style="margin-top:34px">One history, read three ways</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>History of</th><th>Shows</th><th>Built so far</th></tr></thead>
+   <tbody>
+    <tr><td>A page</td><td>Every version, word-level comparison, restore, the signed-off version, proposals accepted or declined</td><td>Versions, compare, restore, sign-off</td></tr>
+    <tr><td>A department</td><td>Every change to its plan, pages, budget, contracts, invoices and decisions: before and after, proposed by, approved by, when</td><td>The append-only audit log holds the facts; no readable view per department yet</td></tr>
+    <tr><td>A decision</td><td>Who decided, where (a page or a Telegram message), in force, withdrawn or replaced, and what it changed</td><td>Decisions recorded from pages and Telegram</td></tr>
+   </tbody>
+  </table></div>
+  <p class="sm mut" style="margin-top:10px">Each one exports to CSV and PDF.</p>
+ </div>
+</section>
+
+<section id="today" class="band">
+ <div class="in">
+  <h2>Half the departments already have a foothold</h2>
+  <p class="lead">Read against what a festival office actually runs, the console covers ticketing and access well, touches crew, money and show day, and has nothing for artists, production or traders.</p>
+  <div class="scroll" style="margin-top:18px">
+  <table class="stack">
+   <thead><tr><th>Department</th><th>Status</th><th>In the console today</th><th>Missing</th></tr></thead>
+   <tbody>
+    <tr><td>Ticketing &amp; fans</td><td><span class="chip c-built">Built</span></td><td>Draw, waiting room, price waves, timed types, capped resale, wallet, offline gate</td><td>Real payments, refunds, invoices (already on the production list)</td></tr>
+    <tr><td>Access &amp; accreditation</td><td><span class="chip c-built">Built</span></td><td>Credential types, quotas per company, request → approve → issue, holder QR, gate shifts and posts</td><td>Crew from every department, vehicle and parking passes</td></tr>
+    <tr><td>Planning</td><td><span class="chip c-ext">Extend</span></td><td>Plan steps per event size, owners, due dates, comments, team steps, the assistant</td><td>One timeline across departments, milestones, dependencies between steps</td></tr>
+    <tr><td>Workforce</td><td><span class="chip c-ext">Extend</span></td><td>People, profiles, teams with leads, memberships with dates, import, gate shifts</td><td>Rotas for bars, cleaning, security and stewards; volunteer applications; onboarding papers; meals and beds; hours</td></tr>
+    <tr><td>Budget &amp; money</td><td><span class="chip c-ext">Extend</span></td><td>Ticket settlement, fees, frozen statement, accounting CSV, price-change approvals</td><td>Department budgets, purchase orders, invoices, payments to artists and suppliers, forecast</td></tr>
+    <tr><td>Show control &amp; safety</td><td><span class="chip c-ext">Extend</span></td><td>Live gate board, alerts with escalation, gate incidents with a timeline</td><td>A site-wide log, area occupancy, weather limits, risk register, permits</td></tr>
+    <tr><td>Docs &amp; notes</td><td><span class="chip c-new">New</span></td><td>Comments on plan steps</td><td>Shared pages and files, versions and history, sharing by team, sign-offs</td></tr>
+    <tr><td>Lineup &amp; artists</td><td><span class="chip c-new">New</span></td><td>Nothing</td><td>Booking pipeline, offers, contracts, advancing, running order, travel and hotels, fees</td></tr>
+    <tr><td>Production &amp; site</td><td><span class="chip c-new">New</span></td><td>Days, areas and gates on the site map</td><td>Stages and infrastructure, build and break schedule, deliveries and docks, equipment</td></tr>
+    <tr><td>Vendors &amp; partners</td><td><span class="chip c-new">New</span></td><td>A company field on people, credential quotas per company</td><td>Trader applications, pitches, commissions, sponsor deliverables</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<section id="boundary" class="band alt">
+ <div class="in">
+  <h2>The boundary we drew on 29 November moves</h2>
+  <p class="lead">The platform spec said “connect, don't build” for project tools, budgets, purchasing and rotas beyond the gates. Running the whole festival means bringing those inside. The ledger, payroll and employment stay outside.</p>
+  <div class="cols">
+   <div class="card sun">
+    <h3>Moves inside</h3>
+    <ul><li>Project plan and milestones, across departments</li><li>Budgets and purchase orders</li><li>Rotas and volunteers beyond the gates</li><li>Artist and supplier contracts (tracking, not legal drafting)</li><li>The team's documents and notes, instead of files passed around</li></ul>
+    <div class="meta">They reuse the approvals, audit and plan we have, and each one feeds another module.</div>
+   </div>
+   <div class="card">
+    <h3>Stays connected</h3>
+    <ul><li>Accounting ledger and e-Factura</li><li>Payroll and employment contracts</li><li>Company directory and sign-in</li><li>Company calendar (the .ics feed exists)</li></ul>
+    <div class="meta">Regulated, or already owned by a tool the company won't replace.</div>
+   </div>
+   <div class="card dark">
+    <h3>New connector</h3>
+    <ul><li>Outside ticketing (EPS, iaBilet): sales, ticket lists and scans come in</li></ul>
+    <div class="meta">Only needed if the platform is sold without our ticketing. That is decision one below.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="modules" class="band">
+ <div class="in">
+  <h2>Eight modules, each with its own people</h2>
+  <p class="lead">Every module brings new roles inside the organizing team. The people it deals with outside the team (artists, suppliers, traders, volunteers) are contacts the team keeps; they never sign in.</p>
+  <div class="mods" id="mods"></div>
+ </div>
+</section>
+
+<section id="access" class="band alt">
+ <div class="in">
+  <h2>Only the organizing team signs in; everyone sees the festival, each department changes its own part</h2>
+  <p class="lead">Accounts are for the people who run the event. Everyone the team works with is a record that a team member keeps. Inside the team, a person's rights to change things come from their role and its scope; reading is wide since 13 December, and only the most sensitive information stays hidden by the database, so screens, exports, the assistant and Telegram all get the same filtered answer.</p>
+  <div class="cols">
+   <div class="card dark"><h3>Signs in</h3><ul><li>Owner, brand admins, finance</li><li>Edition and area managers</li><li>Heads of department and their coordinators</li><li>Team leads and scanners on the field app</li></ul><div class="meta">Passkey or PIN, sessions that expire, as today. A linked Telegram chat acts as the same person.</div></div>
+   <div class="card"><h3>Never signs in</h3><ul><li>Artists, agents, tour managers</li><li>Suppliers, drivers, traders, sponsors</li><li>Volunteers and agency crews</li><li>Police, medical, fire, the city</li></ul><div class="meta">Records and contacts with an owner on the team. They get emails, PDFs and credentials the team sends.</div></div>
+   <div class="card"><h3>Fans</h3><ul><li>Fan accounts on the fan app only</li><li>Never see or reach the organizer platform</li></ul><div class="meta">Unchanged from today.</div></div>
+  </div>
+
+  <h3 style="margin-top:34px">Scope: how far a role reaches</h3>
+  <div class="nest"><div class="s1"><b>Group</b> NIBIRU Group<div class="s2"><b>Brand</b> Beach, Please!<div class="s3"><b>Edition</b> Beach, Please! 2027<div class="s4"><b>Department</b> Production<div class="s5"><b>Area or team</b> Main stage crew</div></div></div></div></div></div>
+  <p class="sm mut" style="margin-top:10px">A membership is a person, a role, one of these scopes and start and end dates. A role at an outer scope reaches everything inside it; access ends by itself on the end date.</p>
+
+  <h3 style="margin-top:34px">What each role may do, per module</h3>
+  <div class="scroll"><div class="mx" id="mx"></div></div>
+  <p class="sm mut" style="margin-top:10px">Sample roles for Beach, Please! 2027. “Own” means the person's own team, budget lines or requests; “Summary” means totals and status, no detail. In Docs, “Space” means the department's whole space and “Shared” means pages shared with that person, their team or their role. Roles are templates the owner can copy and adjust.</p>
+
+  <h3 style="margin-top:34px">Information the database hides</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Class</th><th>Examples</th><th>Sees it by default</th><th>Everyone else sees</th></tr></thead>
+   <tbody>
+    <tr><td>Money</td><td>Artist fees, contract values, budgets, day rates, sponsor amounts</td><td>Owner, finance, edition manager, that module's head</td><td>“Fee hidden”, or totals at most</td></tr>
+    <tr><td>Personal data</td><td>ID numbers, birth date, phone, emergency contact, dietary and medical notes</td><td>The person's department head and coordinator</td><td>Name, role and team</td></tr>
+    <tr><td>Contracts</td><td>Signed contracts, riders, permits, insurance</td><td>Module head, edition manager, finance</td><td>That it exists and its status</td></tr>
+    <tr><td>Safety</td><td>Incident details, police and medical notes</td><td>Safety officer, control room, edition manager</td><td>Type, area and state</td></tr>
+    <tr><td>Commercial</td><td>Trader commission, sponsor terms</td><td>Partnerships, finance, owner</td><td>Partner name and what is still owed to them</td></tr>
+   </tbody>
+  </table></div>
+
+  <div class="cols" style="margin-top:26px">
+   <div class="card"><h3>You grant only what you have</h3><p class="sm">Within your own scope, never more than your own rights, as invites work today. Nobody approves their own request.</p></div>
+   <div class="card"><h3>Hidden in the answer, not on screen</h3><p class="sm">The database leaves hidden fields out, so a CSV, the assistant or a Telegram message can't leak what the screen hides.</p></div>
+   <div class="card"><h3>Break glass, on the record</h3><p class="sm">During an open incident the safety officer may open a person's emergency contact. It is logged and the person's head is told.</p></div>
+   <div class="card"><h3>Reads are logged too</h3><p class="sm">Opening or exporting personal data and contracts writes an audit line, as changes and refusals do today.</p></div>
+   <div class="card"><h3>Telegram: team groups</h3><p class="sm">A team's group shows what the team may see, never money, contracts or personal data. Private chats show what that person may see.</p></div>
+   <div class="card"><h3>Telegram: no personal data</h3><p class="sm">Money reaches only people with money rights; personal data never leaves the platform, only a headline and a link.</p></div>
+  </div>
+
+  <div class="wfh" style="margin-top:34px"><h3>Roles &amp; access screen</h3><span class="mut sm">Ask who can see something, and edit a role's rights and information classes. Sample data.</span></div>
+  <div class="scroll"><div class="wf">
+   <div class="bar"><i></i><i></i><i></i><span>uan · NIBIRU Group · Roles &amp; access</span></div>
+   <div class="body">
+    <div class="side"><div class="org">NIBIRU Group</div><a>Home</a><a>Season calendar</a><a>Editions</a><a>People</a><a class="on">Roles &amp; access</a><a>Directory</a><a>Budget</a><a>Rules</a><a>Integrations</a><a>Audit log</a></div>
+    <div class="main">
+     <div class="ttl"><div class="tabs"><span class="on">Who can</span><span>Roles</span><span>Memberships</span><span>Linked accounts</span></div><span class="btn">New role</span></div>
+     <div class="two">
+      <div class="box"><h4>Who can see artist fees on Beach, Please! 2027?</h4>
+       <div class="row"><span>Andreea Marin · edition manager</span><span class="tag g">sees</span></div>
+       <div class="row"><span>Mihai Dobre · finance director</span><span class="tag g">sees</span></div>
+       <div class="row"><span>Head of lineup</span><span class="tag g">sees</span></div>
+       <div class="row"><span>Booker</span><span class="tag s">own offers only</span></div>
+       <div class="row"><span>Artist liaison</span><span class="tag">fee hidden</span></div>
+       <div class="row"><span>Stage manager, Main stage</span><span class="tag">fee hidden</span></div>
+       <div class="row"><span class="mut">Answer from roles, scopes and dates; same answer in Telegram</span></div>
+      </div>
+      <div class="box"><h4>Role · Artist liaison</h4>
+       <div class="row"><span>Scope</span><span>Edition · Lineup</span></div>
+       <div class="row"><span>Lineup</span><span class="tag s">edit</span></div>
+       <div class="row"><span>Production, Access</span><span class="tag">view · request</span></div>
+       <div class="row"><span>Money</span><span class="tag r">hidden</span></div>
+       <div class="row"><span>Personal data</span><span class="tag g">artists' travel only</span></div>
+       <div class="row"><span>Contracts</span><span class="tag">status only</span></div>
+       <div class="row"><span>Assistant · Telegram</span><span class="tag g">on</span></div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div></div>
+ </div>
+</section>
+<section id="docs" class="band">
+ <div class="in">
+  <h2>One home for every document, with one latest version</h2>
+  <p class="lead">Today Excel, Word and PDF files travel by email and chat, nobody knows which copy is current and nobody sees the whole picture. In the platform every document lives once, is shared with the people and teams it is meant for, shows who changed what, and sits next to the work it is about.</p>
+  <div class="ba">
+   <div class="card"><h3>Today</h3><ul><li>“Site plan v7 FINAL (2).xlsx” in four inboxes</li><li>Changes made in one copy, missing from the others</li><li>New people get last year's file</li><li>No one can say who saw the latest safety plan</li></ul></div>
+   <div class="arr" aria-hidden="true">→</div>
+   <div class="card sun"><h3>In the platform</h3><ul><li>One document, one link, always the latest</li><li>Every change kept: who, when, what, and a way back</li><li>Shared by team or role, so a newcomer sees it on day one</li><li>Read receipts on the documents that matter</li></ul></div>
+  </div>
+
+  <h3 style="margin-top:30px">As flexible as Notion</h3>
+  <div class="mods" style="margin-top:12px">
+   <div class="mod"><h3>Blocks</h3><p>Type “/” for any block: headings, toggles, callouts, columns, checklists, tables, images, files, quotes, dividers. Drag blocks to reorder. Mention people, dates and platform records with “@”.</p></div>
+   <div class="mod"><h3>Pages in pages</h3><p>Nest pages to any depth inside spaces for the group, a brand, an edition, a department or a team. Favourites and recent pages in the sidebar; links between pages show both ways.</p></div>
+   <div class="mod"><h3>Databases</h3><p>Any page can be a database with typed properties: text, number, money, select, multi-select, date, person, checkbox, file, link, formula, and relations to other databases or to platform records such as an artist, a supplier, an area or a shift.</p></div>
+   <div class="mod"><h3>Views</h3><p>Table, board, calendar, list, gallery and timeline over the same data, each with its own filters, sorts, grouping and columns. Save a view for yourself or share it with the team.</p></div>
+   <div class="mod"><h3>Templates</h3><p>Page and database templates: meeting notes, run sheet, site safety plan, supplier brief, advancing checklist. The group keeps a library; a new edition starts from last year's.</p></div>
+   <div class="mod"><h3>Live records</h3><p>Drop in a module's data as a block: the running order, today's deliveries, a team's rota. It shows the current data, filtered by the reader's rights, so nobody copies numbers again.</p></div>
+   <div class="mod"><h3>Uploaded files</h3><p>PDF, Excel and Word stay files, previewed in the browser. A new upload stacks on the old one as the latest version; older ones stay. Bring whole folders in once.</p></div>
+   <div class="mod"><h3>Working together</h3><p>Several people edit the same page at once and see each other's cursors. Comment on any block, mention someone, resolve the thread when it's done.</p></div>
+   <div class="mod"><h3>History and sign-off</h3><p>Every save is a version: compare two with changes marked, see who wrote each line, restore an old one. A plan can go for approval; the approved version is frozen and marked.</p></div>
+  </div>
+
+  <h3 style="margin-top:30px">Export in the format each reader needs</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>What</th><th>Formats</th><th>How it comes out</th></tr></thead>
+   <tbody>
+    <tr><td>A page</td><td>PDF · Word (.docx) · Markdown · HTML</td><td>PDF laid out for print with the brand header, page numbers and table of contents; Word with headings, tables and images kept and editable</td></tr>
+    <tr><td>A database view</td><td>Excel (.xlsx) · CSV · PDF</td><td>The view's filters, sorts and columns; dates as dates and money as numbers, so the sheet calculates</td></tr>
+    <tr><td>A space or page tree</td><td>ZIP of PDF, Word or Markdown</td><td>The folder structure as in the sidebar, with uploaded files included</td></tr>
+    <tr><td>An uploaded file</td><td>The original</td><td>Any version, not only the latest</td></tr>
+   </tbody>
+  </table></div>
+  <p class="sm" style="margin-top:12px">Every export carries its version and date, and a footer with the link to the latest version, so an old printout is easy to spot. Exports leave out what the person may not see and are written to the audit log. Imports take Word, Excel and CSV (into a database), Markdown and a Notion export.</p>
+
+  <div class="cols" style="margin-top:22px">
+   <div class="card"><h3>Same rights as everything else</h3><p class="sm">A page is marked if it holds money, personal data, contracts or safety details. Sharing never overrides that: someone without money rights doesn't see a page marked money, and whoever shared it is told.</p></div>
+   <div class="card"><h3>The assistant reads them</h3><p class="sm">Ask “what did we agree with the stage builder?” and it answers from the pages you may see, with links. It never writes into a page.</p></div>
+   <div class="card"><h3>Attached to the work</h3><p class="sm">A rider on the artist, the insurance on the supplier, the permit on its plan step, the incident report on the incident: open the record, the documents are there.</p></div>
+  </div>
+
+  <div class="wfh" style="margin-top:34px"><h3>Docs screen</h3><span class="mut sm">A space tree, the page with live data inside it, and its history. Sample data.</span></div>
+  <div class="scroll"><div class="wf">
+   <div class="bar"><i></i><i></i><i></i><span>uan · Beach, Please! 2027 · Docs · Site safety plan</span></div>
+   <div class="body" style="grid-template-columns:200px minmax(0,1fr) 230px">
+    <div class="side"><div class="org">Docs</div>
+     <a>Recent</a><a>Shared with me · 12</a>
+     <div class="g">Beach, Please! 2027</div><a>Overview &amp; contacts</a>
+     <div class="g">Production</div><a class="on">Site safety plan</a><a>Build schedule notes</a><a>Supplier contracts · 38 files</a>
+     <div class="g">Lineup</div><a>Advancing notes</a><a>Riders · 61 files</a>
+     <div class="g">Workforce</div><a>Volunteer handbook</a><a>Meeting notes · weekly</a>
+     <div class="g">NIBIRU Group</div><a>Templates</a><a>Brand guidelines</a>
+    </div>
+    <div class="main">
+     <div class="ttl"><b>Site safety plan</b><span><span class="tag g">approved v12</span> <span class="tag s">draft v14</span></span></div>
+     <div class="mut">Shared with Production, Safety, Edition managers · marked Safety · 41 of 46 people have read v12</div>
+     <div class="box"><h4>Crowd capacity per area</h4>
+      <div class="mut" style="margin-bottom:6px">Live from Site &amp; production</div>
+      <div class="row"><span>Main stage</span><span>45,000</span></div><div class="row"><span>Stage B</span><span>20,000</span></div><div class="row"><span>Golden Circle</span><span>8,000</span></div></div>
+     <div class="box"><h4>Evacuation routes</h4><p style="margin:0" class="mut">Route C opens through the South gates. <span style="background:color-mix(in srgb,var(--ok) 20%,transparent)">North gates open at 15:30 on Friday</span> <s style="color:var(--bad)">16:00</s>.</p></div>
+     <div class="row"><span class="btn2">Export</span><span class="btn2">Send v14 for approval</span></div>
+    </div>
+    <div class="side" style="border-right:0;border-left:1px solid var(--line)"><div class="org">History</div>
+     <div class="row"><span>v14 · Radu I.<br><span class="mut">gate hours 16:00 → 15:30</span></span></div>
+     <div class="row"><span>v13 · Maria P.<br><span class="mut">added Route C</span></span></div>
+     <div class="row"><span>v12 · approved<br><span class="mut">by the safety officer, 2 Dec</span></span></div>
+     <div class="row"><span>v11 · Maria P.<br><span class="mut">PDF from the city attached</span></span></div>
+     <div class="row"><span class="btn2">Compare versions</span></div>
+    </div>
+   </div>
+  </div></div>
+  <div class="wfh" style="margin-top:28px"><h3>A database with its views and the export menu</h3><span class="mut sm">Sample data.</span></div>
+  <div class="scroll"><div class="wf">
+   <div class="bar"><i></i><i></i><i></i><span>uan · Beach, Please! 2027 · Docs · Supplier contracts</span></div>
+   <div class="main">
+    <div class="ttl"><b>Supplier contracts</b><span><span class="btn2">Share</span> <span class="btn2">Export</span> <span class="btn">New</span></span></div>
+    <div class="tabs"><span class="on">All · table</span><span>By status · board</span><span>Due dates · calendar</span><span>+ View</span></div>
+    <div class="tabs"><span>Department: Production</span><span>Status is not Signed</span><span>Sort: Due date</span><span>+ Filter</span></div>
+    <div class="two" style="grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)">
+     <div class="box" style="padding:0 12px">
+      <div class="dbt"><b>Supplier</b><b>Status</b><b>Value</b><b>Owner</b><b>Due</b><b>Linked to</b></div>
+      <div class="dbt"><span>Power supplier</span><span><span class="tag r">Unsigned</span></span><span>€186,000</span><span>Maria P.</span><span>21 Dec</span><span>Generator 1–3</span></div>
+      <div class="dbt"><span>Stage builder</span><span><span class="tag s">In review</span></span><span>€640,000</span><span>Maria P.</span><span>9 Jan</span><span>Main stage, Stage B</span></div>
+      <div class="dbt"><span>Fencing hire</span><span><span class="tag s">In review</span></span><span>€74,500</span><span>Andrei S.</span><span>15 Jan</span><span>Site perimeter</span></div>
+      <div class="dbt"><span>Toilet units</span><span><span class="tag">Draft</span></span><span>€52,000</span><span>Andrei S.</span><span>30 Jan</span><span>All areas</span></div>
+      <div class="dbt"><span>Radio rental</span><span><span class="tag">Draft</span></span><span>€18,600</span><span>Radu I.</span><span>2 Feb</span><span>PO-0415</span></div>
+     </div>
+     <div class="box"><h4>Export</h4>
+      <div class="row"><span>This view</span><span>Excel · CSV · PDF</span></div>
+      <div class="row"><span>This page</span><span>PDF · Word · Markdown</span></div>
+      <div class="row"><span>Production space</span><span>ZIP</span></div>
+      <div class="row"><span>Include files</span><span class="tag g">on</span></div>
+      <div class="row"><span class="mut">Value is hidden for readers without money rights</span></div>
+     </div>
+    </div>
+   </div>
+  </div></div>
+
+ </div>
+</section>
+
+<section id="path" class="band alt">
+ <div class="in">
+  <h2>Every module uses the change path we already have</h2>
+  <p class="lead">Today a price change passes through session, permission, rules, approval, change, audit and notifications. A purchase order, an artist offer, and the same order approved from Telegram go through the same seven steps; only the rules and the door differ.</p>
+  <div class="scroll" style="margin-top:18px">
+   <div class="path" role="table" aria-label="Three examples through the change path">
+    <div class="st first" style="background:none;color:var(--mut);font-weight:500">Example</div>
+    <div class="st">Session</div><div class="st">Permission</div><div class="st">Rules</div><div class="st">Approval</div><div class="st">Change</div><div class="st">Audit</div><div class="st last">Notify</div>
+
+    <div class="rh">Purchase order<br><span class="mut sm">Budget</span></div>
+    <div>Production lead, Beach, Please! 2027</div><div><span class="yes">Yes</span> · may raise orders</div><div class="hit"><span class="no">Over</span> · “Stages” line has €38,000 left, order is €42,000</div><div class="hit">Policy “over a budget line” → finance director, 48 h</div><div>Order issued, line committed</div><div>Request, decision, order with before → after</div><div>Production lead, finance; order PDF emailed to the supplier</div>
+
+    <div class="rh">Artist offer<br><span class="mut sm">Lineup</span></div>
+    <div>Booker, Lineup team</div><div><span class="yes">Yes</span> · may draft offers</div><div class="hit"><span class="no">Over</span> · brand fee ceiling without sign-off</div><div class="hit">Owner, 24 h; deputy after that</div><div>Offer PDF emailed to the agent</div><div>Offer, version, who signed off</div><div>Booker; budget line held</div>
+
+    <div class="rh">Decided in Telegram<br><span class="mut sm">Budget</span></div>
+    <div>Telegram chat linked to the finance director; a session with their rights</div><div><span class="yes">Yes</span> · may approve orders</div><div><span class="yes">Holds</span> · approving covers the €4,000 over the line</div><div>The approver of record for this request</div><div>Order issued, line committed</div><div>Same lines, marked “via Telegram”</div><div>Message edited to “Approved”; production lead told</div>
+   </div>
+  </div>
+  <p class="sm mut" style="margin-top:12px">Figures are sample values. The orange cells are where each module brings its own rules; the rest is the code that runs price approvals today.</p>
+ </div>
+</section>
+
+<section id="objects" class="band">
+ <div class="in">
+  <h2>New records hang on five we already have</h2>
+  <p class="lead">Nothing new floats free. Each new record attaches to an event, an area of the site, a person, an approval or a plan step, so rights, audit and the assistant reach it with no extra wiring. Documents can also attach to any of these records.</p>
+  <div class="anch">
+   <div><div class="a">Event<small>edition, brand, size</small></div><ul>
+    <li><span>funds</span><b>Budget line</b></li><li><span>spends through</span><b>Purchase order</b></li><li><span>is billed by</span><b>Invoice</b></li><li><span>is closed by</span><b class="x">Statement</b></li><li><span>keeps</span><b>Document</b></li></ul></div>
+   <div><div class="a">Area<small>stage, zone, gate</small></div><ul>
+    <li><span>hosts</span><b>Performance</b></li><li><span>unloads at</span><b>Delivery slot</b></li><li><span>trades from</span><b>Vendor pitch</b></li><li><span>holds</span><b>Asset</b></li><li><span>happens in</span><b class="x">Incident</b></li></ul></div>
+   <div><div class="a">Person<small>team member or contact</small></div><ul>
+    <li><span>works for</span><b>Company</b></li><li><span>works</span><b class="x">Shift</b></li><li><span>signs</span><b>Onboarding paper</b></li><li><span>performs as</span><b>Artist</b></li></ul></div>
+   <div><div class="a">Approval<small>policy, request</small></div><ul>
+    <li><span>signs off</span><b>Offer &amp; contract</b></li><li><span>accepts</span><b>Application</b></li><li><span>issues</span><b class="x">Credential</b></li></ul></div>
+   <div><div class="a">Plan step<small>owner, date, state</small></div><ul>
+    <li><span>is a kind of</span><b>Advancing item</b></li><li><span>is a kind of</span><b>Permit</b></li><li><span>is a kind of</span><b>Build milestone</b></li></ul></div>
+  </div>
+  <p class="sm mut" style="margin-top:14px">Orange records are new; outlined ones exist and widen (gate shifts become every shift, gate incidents every incident).</p>
+ </div>
+</section>
+
+<section id="arch" class="band alt arch">
+ <div class="in">
+  <h2>Three surfaces, one backend</h2>
+  <p class="lead">The organizer side leaves the fan site and gets its own address. The office works at a desk, the field team on phones that may be offline, and everyone can ask and decide from Telegram. All of them call the same core functions with the same person's rights, so a refusal is the same everywhere.</p>
+  <figure>
+   <div class="scroll">
+   <svg viewBox="0 0 1000 440" role="img" aria-label="Architecture: the office team, the field team and the team on Telegram use the ops workspace, the field app and the Telegram bot; fans use the optional fan app. All call one core API that checks session, permission, rules and approval before a change, then audits and notifies. Behind it sit one Postgres database, the Claude assistant, file storage and connectors to outside tools.">
+    <defs><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g font-size="13" fill="currentColor">
+     <g font-size="12" opacity=".6" text-anchor="middle"><text x="115" y="24">Who</text><text x="355" y="24">App</text><text x="610" y="24">Core</text><text x="870" y="24">Behind it</text></g>
+     <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="30" y="44" width="170" height="64" rx="12"/><rect x="30" y="144" width="170" height="64" rx="12"/><rect x="30" y="244" width="170" height="64" rx="12"/><rect x="30" y="344" width="170" height="64" rx="12"/>
+      <rect x="260" y="44" width="190" height="64" rx="12"/><rect x="260" y="144" width="190" height="64" rx="12"/><rect x="260" y="244" width="190" height="64" rx="12"/><rect x="260" y="344" width="190" height="64" rx="12" stroke-dasharray="5 4"/>
+      <rect x="770" y="44" width="200" height="64" rx="12"/><rect x="770" y="134" width="200" height="64" rx="12"/><rect x="770" y="224" width="200" height="64" rx="12"/><rect x="770" y="314" width="200" height="110" rx="12" stroke-dasharray="5 4"/>
+     </g>
+     <g font-weight="600">
+      <text x="46" y="71">Office team</text><text x="46" y="171">Field team</text><text x="46" y="271">Team on Telegram</text><text x="46" y="371">Fans</text>
+      <text x="276" y="71">Ops workspace</text><text x="276" y="171">Field app</text><text x="276" y="271">Telegram bot</text><text x="276" y="371">Fan app</text>
+      <text x="786" y="71">Postgres</text><text x="786" y="161">Assistant (Claude)</text><text x="786" y="251">File storage</text><text x="786" y="341">Connectors</text>
+     </g>
+     <g font-size="12" opacity=".7">
+      <text x="46" y="91">at a desk</text><text x="46" y="191">phone, often offline</text><text x="46" y="291">ask, decide, approve</text><text x="46" y="391">not on the platform</text>
+      <text x="276" y="91">organization first</text><text x="276" y="191">scan, check in, report</text><text x="276" y="291">assistant, buttons, alerts</text><text x="276" y="391">module · optional</text>
+      <text x="786" y="91">one database, RPC only</text><text x="786" y="181">reads only what you may see</text><text x="786" y="271">uploads and their versions</text>
+     </g>
+     <g font-size="12.5"><text x="786" y="364">Outside ticketing (EPS)</text><text x="786" y="386">Accounting, e-Factura</text><text x="786" y="408">Payroll, HR, directory, calendar</text></g>
+     <g stroke="currentColor" stroke-width="1.5" opacity=".7">
+      <line x1="200" y1="76" x2="256" y2="76" marker-end="url(#ab)"/><line x1="200" y1="176" x2="256" y2="176" marker-end="url(#ab)"/><line x1="200" y1="276" x2="256" y2="276" marker-end="url(#ab)"/><line x1="200" y1="376" x2="256" y2="376" marker-end="url(#ab)"/>
+      <line x1="450" y1="76" x2="506" y2="76" marker-end="url(#ab)"/><line x1="450" y1="176" x2="506" y2="176" marker-end="url(#ab)"/><line x1="450" y1="276" x2="506" y2="276" marker-end="url(#ab)"/><line x1="450" y1="376" x2="506" y2="376" marker-end="url(#ab)"/>
+      <line x1="714" y1="76" x2="766" y2="76" marker-end="url(#ab)"/><line x1="714" y1="166" x2="766" y2="166" marker-end="url(#ab)"/><line x1="714" y1="256" x2="766" y2="256" marker-end="url(#ab)"/><line x1="766" y1="369" x2="714" y2="369" marker-end="url(#ab)"/>
+     </g>
+     <g font-size="11.5" opacity=".7" text-anchor="middle"><text x="740" y="68">writes</text><text x="740" y="158">context</text><text x="740" y="248">files</text><text x="740" y="361">syncs</text></g>
+     <rect x="510" y="44" width="200" height="380" rx="14" fill="var(--ink)"/>
+     <g fill="var(--bg)" text-anchor="middle">
+      <text x="610" y="76" font-weight="700" font-size="15">Core API</text>
+      <g font-size="13">
+       <rect x="532" y="96" width="156" height="30" rx="8" fill="none" stroke="var(--bg)" stroke-opacity=".35"/><text x="610" y="116">Session</text>
+       <rect x="532" y="142" width="156" height="30" rx="8" fill="none" stroke="var(--bg)" stroke-opacity=".35"/><text x="610" y="162">Permission + scope</text>
+       <rect x="532" y="188" width="156" height="30" rx="8" fill="var(--sun)"/><text x="610" y="208" fill="#111214" font-weight="600">Rules (per module)</text>
+       <rect x="532" y="234" width="156" height="30" rx="8" fill="none" stroke="var(--bg)" stroke-opacity=".35"/><text x="610" y="254">Approval</text>
+       <rect x="532" y="280" width="156" height="30" rx="8" fill="none" stroke="var(--bg)" stroke-opacity=".35"/><text x="610" y="300">Change</text>
+       <rect x="532" y="326" width="156" height="30" rx="8" fill="none" stroke="var(--bg)" stroke-opacity=".35"/><text x="610" y="346">Audit</text>
+       <rect x="532" y="372" width="156" height="30" rx="8" fill="none" stroke="var(--bg)" stroke-opacity=".35"/><text x="610" y="392">Notify</text>
+      </g>
+     </g>
+    </g>
+   </svg>
+   </div>
+   <figcaption>The fan app is drawn dashed because a festival could keep its ticketing elsewhere and send sales in through a connector. The Telegram bot is a door into the same core, not a separate system.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section id="chat" class="band">
+ <div class="in">
+  <h2>The assistant and the alerts live in Telegram</h2>
+  <p class="lead">We pick Telegram over Slack because it is the simpler build and the team already has it on their phones. In each team's group, and in a private chat with the bot, a linked person asks the assistant, applies what it proposes within their rights, decides approvals and acknowledges alerts. Every decision lands in the platform through the usual path.</p>
+  <div class="ba" style="margin-top:22px">
+   <div class="card sun"><h3>Telegram: why it wins</h3><ul><li>One bot, made in minutes, one token</li><li>One webhook into one Edge Function, checked with a secret header</li><li>Buttons under messages and editing a sent message are built in</li><li>No app review, no workspace install, no company plan</li><li>Linking a person is one deep link with a one-time code</li></ul></div>
+   <div class="arr" aria-hidden="true">vs</div>
+   <div class="card"><h3>Slack: what it would add</h3><ul><li>An app installed in every customer's workspace through OAuth</li><li>Signed requests and a token per workspace to store and rotate</li><li>Buttons must be answered within 3 seconds, so slow work needs a second reply path</li><li>Only useful if the festival's team already runs on Slack</li></ul></div>
+  </div>
+  <figure>
+   <div class="scroll">
+   <svg viewBox="0 0 1000 540" role="img" aria-label="Sequence: a production lead asks the assistant in Telegram to move a delivery; the bot maps her Telegram account to her platform account; the assistant reads context with her rights and the bot shows a proposal with an Apply button; she taps Apply; the core checks permission and rules, makes the change and audits it as via Telegram; the dock marshal gets an alert and her message is edited to show it was applied.">
+    <defs><marker id="sq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+    <g font-size="13" fill="currentColor">
+     <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="30" y="16" width="140" height="44" rx="10"/><rect x="230" y="16" width="140" height="44" rx="10"/><rect x="630" y="16" width="140" height="44" rx="10"/><rect x="830" y="16" width="140" height="44" rx="10"/>
+     </g>
+     <rect x="430" y="16" width="140" height="44" rx="10" fill="var(--ink)"/>
+     <g text-anchor="middle" font-weight="600"><text x="100" y="43">Maria, Telegram</text><text x="300" y="43">Bot function</text><text x="500" y="43" fill="var(--bg)">Core API</text><text x="700" y="43">Assistant</text><text x="900" y="43">Dock marshal</text></g>
+     <g stroke="currentColor" stroke-dasharray="3 5" opacity=".35"><line x1="100" y1="62" x2="100" y2="525"/><line x1="300" y1="62" x2="300" y2="525"/><line x1="500" y1="62" x2="500" y2="525"/><line x1="700" y1="62" x2="700" y2="525"/><line x1="900" y1="62" x2="900" y2="525"/></g>
+     <g stroke="currentColor" stroke-width="1.5">
+      <line x1="102" y1="110" x2="296" y2="110" marker-end="url(#sq)"/>
+      <line x1="302" y1="160" x2="496" y2="160" marker-end="url(#sq)"/>
+      <line x1="502" y1="210" x2="696" y2="210" marker-end="url(#sq)"/>
+      <line x1="698" y1="260" x2="104" y2="260" marker-end="url(#sq)"/>
+      <line x1="102" y1="310" x2="296" y2="310" marker-end="url(#sq)"/>
+      <line x1="302" y1="360" x2="496" y2="360" marker-end="url(#sq)"/>
+      <line x1="502" y1="460" x2="896" y2="460" marker-end="url(#sq)"/>
+      <line x1="498" y1="505" x2="104" y2="505" marker-end="url(#sq)"/>
+     </g>
+     <g text-anchor="middle">
+      <text x="200" y="102">“move fencing to 10:30”</text>
+      <text x="400" y="152">chat ID → Maria</text>
+      <text x="600" y="202">context, her rights only</text>
+      <text x="400" y="252" font-weight="600">proposal: Dock 1, Mon 15:00 → 10:30 · [Apply]</text>
+      <text x="200" y="302">taps Apply</text>
+      <text x="400" y="352">apply as Maria</text>
+      <text x="700" y="452">alert to the marshal on shift</text>
+      <text x="300" y="497">message edited: “Applied”</text>
+     </g>
+     <rect x="390" y="378" width="220" height="50" rx="10" fill="var(--sun)"/>
+     <g text-anchor="middle" fill="#111214" font-size="12.5"><text x="500" y="398" font-weight="600">permission ✓ · dock free ✓</text><text x="500" y="416">change · audit “via Telegram”</text></g>
+    </g>
+   </svg>
+   </div>
+   <figcaption>Had Maria lacked the right, the button would read “Ask the head of production”, and that person would get the request in their own chat with Approve and Decline. The assistant never applies anything by itself.</figcaption>
+  </figure>
+
+  <div class="mock2">
+   <div class="slk tgw">
+    <div class="sh">New Horizon <span class="mut sm">bot · private chat with Maria Pop</span></div>
+    <div class="me">The fencing supplier can't make Monday 15:00. Can we move them to 10:30?</div>
+    <div class="msg">Dock 1 is free on Mon 5 July from 10:30 to 11:30. The fencing delivery is 4 trucks; the stage team's slot ends at 10:15.
+     <div class="blk"><b>Delivery slot · Fencing</b><br>Dock 1 · Mon 15:00 → 10:30</div>
+     <div class="kb"><span>Apply</span><span>Open in platform</span></div>
+     <div class="mut sm" style="margin-top:6px">Applied by you · 10:03 · dock marshal told</div></div>
+    <div class="sh" style="margin-top:12px">New Horizon <span class="mut sm">bot · private chat with the finance director</span></div>
+    <div class="msg">Maria Pop asks you to approve an order over its budget line.
+     <div class="blk"><b>PO-0412 · Stage rigging · €42,000</b><br>“Stages” line has €38,000 left · decide within 48 h</div>
+     <div class="kb"><span>Approve</span><span>Decline</span><span>Open in platform</span></div>
+     <div class="mut sm" style="margin-top:6px">The amount shows because this person has money rights. Others would get “an order waits for finance”.</div></div>
+    <div class="sh" style="margin-top:12px">New Horizon <span class="mut sm">bot · private chat with Radu Ionescu</span></div>
+    <div class="me">How many scanners are checked in at the North gates?</div>
+    <div class="msg">38 of 42 checked in for the 14:00 shift. North gate 5 is short by 2.
+     <div class="kb"><span>Move 2 from reserve</span><span>Open shift</span></div></div>
+   </div>
+   <div class="phone tg">
+    <div class="ntch"></div>
+    <b>New Horizon</b><div class="mut sm">bot · dock marshal</div>
+    <div class="bub crit"><b>Critical · Dock 1</b><br>Fencing truck not arrived, slot started 15 min ago.<div class="bts"><span class="btn">Acknowledge</span><span class="btn2">Open</span></div></div>
+    <div class="bub">Acknowledged 10:47 · escalation stopped</div>
+    <div class="bub">Delivery moved: Fencing, Dock 1, Mon 10:30, by Maria Pop.</div>
+    <div class="bub">Tomorrow: your shift at Dock 1, 07:30–15:30.</div>
+    <div class="bub">Site safety plan v14 approved. Read it before your shift.</div>
+   </div>
+  </div>
+  <p class="sm mut" style="margin-top:10px">Mock-ups with sample names and figures.</p>
+
+  <div class="cols">
+   <div class="card"><h3>Linking</h3><p class="sm">The owner creates the company's bot once and pastes its token in Integrations. Each person opens a link from their profile with a one-time code; the bot replies “Linked”. Deactivation or a membership's end unlinks the chat.</p></div>
+   <div class="card"><h3>In the bot</h3><ul class="sm"><li>Ask about anything you may see</li><li>Apply a proposal within your rights</li><li>Ask for approval; approvers decide in their chat</li><li>Alerts by your preferences, Acknowledge on critical ones</li><li>Quiet hours, except for critical alerts</li></ul></div>
+   <div class="card"><h3>A group per team</h3><p class="sm">Each team's Telegram group is linked to its team in UAN and gets that team's tasks, decisions and timeline. Anyone can ask the bot there; a button acts with the rights of whoever taps it, and an unlinked tap is refused. Groups never show money, contracts or personal data.</p></div>
+   <div class="card sun"><h3>Never</h3><ul class="sm"><li>The assistant changes nothing by itself</li><li>No action from an unlinked chat</li><li>Personal data never leaves the platform</li><li>Money only to people with money rights</li></ul></div>
+  </div>
+  <p class="sm mut" style="margin-top:14px">Under the hood: one Edge Function receives Telegram's webhook, maps the chat to the linked person, opens a short session with their rights and calls the same assistant and the same <code>console_apply</code> / <code>console_request_decide</code> as the console. Buttons are inline keyboards; a long answer is one message edited as it grows. Telegram becomes one more channel in today's notifications.</p>
+ </div>
+</section>
+
+<section id="season" class="band alt">
+ <div class="in">
+  <h2>The busy module changes with the season</h2>
+  <p class="lead">A festival year moves from deals and budgets to build and show days, then to settling up. Home should lead with whatever is busiest now, not with ticket sales all year.</p>
+  <div class="scroll" style="margin-top:18px"><div class="heat" id="heat"></div></div>
+  <p class="sm mut" style="margin-top:12px">Our estimate of how much work each module carries in each phase, for a festival the size of Beach, Please!. To be checked with their team.</p>
+ </div>
+</section>
+
+<section id="nav" class="band">
+ <div class="in">
+  <h2>Navigation starts from the organization, then the edition</h2>
+  <p class="lead">Today you open an event and see eight tabs. The standalone product opens on the organization, then on an edition with the modules as tabs. Existing tabs keep their place; five arrive.</p>
+  <div class="site2">
+   <div><h3>Organization</h3><ol>
+    <li>Home <small>was Acasă</small></li><li class="n">Season calendar <small>new</small></li><li>Editions &amp; events <small>was the event list</small></li><li>People <small>was Oameni</small></li><li class="n">Roles &amp; access <small>was Drepturi, now per module</small></li><li class="n">Directory <small>contacts: artists, suppliers, traders</small></li><li class="n">Budget <small>new</small></li><li class="n">Docs <small>new, every space</small></li><li>Rules &amp; approvals <small>was Reguli</small></li><li>Integrations <small>adds the Telegram bot</small></li><li>Audit log <small>was Jurnal</small></li></ol></div>
+   <div><h3>Edition, e.g. Beach, Please! 2027</h3><ol>
+    <li>Overview <small>was Prezentare</small></li><li>Plan <small>was Plan, now all departments</small></li><li class="n">Lineup <small>new</small></li><li class="n">Site &amp; production <small>new, takes Hartă</small></li><li>Workforce <small>was Echipă</small></li><li>Access <small>was Acces</small></li><li>Tickets <small>was Bilete + Vânzare</small></li><li class="n">Vendors &amp; partners <small>new</small></li><li>Budget <small>was Bani</small></li><li>Show control <small>takes Live</small></li><li class="n">Docs <small>the edition's space</small></li><li>Settings <small>was Setări</small></li></ol></div>
+  </div>
+ </div>
+</section>
+
+<section id="wireframes" class="band alt">
+ <div class="in">
+  <h2>Six screens, roughly</h2>
+  <p class="lead">Low-fidelity, to agree on what each screen is for before any styling. On a phone, scroll each frame sideways.</p>
+  <p class="sm mut">All names, figures and times in the frames are sample data.</p>
+  <div class="wfs">
+
+   <div>
+    <div class="wfh"><h3>Edition home</h3><span class="mut sm">What the organizer sees first: what waits for them across every department</span></div>
+    <div class="scroll"><div class="wf">
+     <div class="bar"><i></i><i></i><i></i><span>uan · Beach, Please! 2027</span></div>
+     <div class="body">
+      <div class="side"><div class="org">NIBIRU Group</div>
+       <a class="on">Home</a><a class="nw">Season calendar</a><a>Editions</a><a>People</a><a class="nw">Docs</a><a class="nw">Directory</a><a class="nw">Budget</a><a>Rules</a><a>Audit log</a>
+       <div class="g">Beach, Please! 2027</div><a>Overview</a><a>Plan</a><a class="nw">Lineup</a><a class="nw">Site</a><a>Workforce</a><a>Access</a><a>Tickets</a><a class="nw">Vendors</a><a>Budget</a><a>Show control</a>
+      </div>
+      <div class="main">
+       <div class="ttl"><b>Beach, Please! 2027 · 207 days to gates</b><span class="btn2">Ask the assistant</span></div>
+       <div class="kpis">
+        <div class="kpi">Tickets sold<b>61%</b><div class="m"><i style="width:61%"></i></div></div>
+        <div class="kpi">Budget committed<b>48%</b><div class="m"><i style="width:48%"></i></div></div>
+        <div class="kpi">Artists advanced<b>14 of 96</b><div class="m"><i style="width:15%"></i></div></div>
+        <div class="kpi">Crew confirmed<b>312 of 1,140</b><div class="m"><i style="width:27%"></i></div></div>
+       </div>
+       <div class="two">
+        <div class="box"><h4>Waiting for you · 4</h4>
+         <div class="row"><span>Purchase order · stage rigging €42,000, over its line</span><span class="btn">Review</span></div>
+         <div class="row"><span>Offer · Headliner A, above the brand fee ceiling</span><span class="btn2">Review</span></div>
+         <div class="row"><span>120 volunteer applications screened, ready to offer</span><span class="btn2">Open</span></div>
+         <div class="row"><span>VIP price +18% · from Andreea</span><span class="btn2">Review</span></div>
+        </div>
+        <div class="box"><h4>At risk</h4>
+         <div class="row"><span>Power supplier contract unsigned</span><span class="tag r">due in 9 days</span></div>
+         <div class="row"><span>Medical provider permit pending</span><span class="tag s">Safety</span></div>
+         <div class="row"><span>Bar staff rota 40% filled</span><span class="tag s">Workforce</span></div>
+        </div>
+       </div>
+       <div class="box"><h4>This week across departments</h4>
+        <div class="row"><span>Second lineup announcement</span><span><span class="tag">Lineup</span> <span class="tag">Fri</span></span></div>
+        <div class="row"><span>Price wave 2 starts for General Access</span><span><span class="tag">Tickets</span> <span class="tag">Sun</span></span></div>
+        <div class="row"><span>Site visit with the stage builder</span><span><span class="tag">Production</span> <span class="tag">Wed</span></span></div>
+       </div>
+      </div>
+     </div>
+    </div></div>
+   </div>
+
+   <div>
+    <div class="wfh"><h3>Lineup</h3><span class="mut sm">Running order by stage, and one artist's advancing, kept by the artist liaison</span></div>
+    <div class="scroll"><div class="wf">
+     <div class="bar"><i></i><i></i><i></i><span>uan · Beach, Please! 2027 · Lineup</span></div>
+     <div class="main">
+      <div class="ttl"><div class="tabs"><span>Pipeline</span><span class="on">Running order</span><span>Advancing</span><span>Travel &amp; hotels</span><span>Fees</span></div><span class="btn">New offer</span></div>
+      <div class="tabs"><span class="on">Mon 5 July</span><span>Fri 9</span><span>Sat 10</span><span>Sun 11</span></div>
+      <div class="two">
+       <div class="three">
+        <div class="box"><h4>Main stage</h4>
+         <div class="slot">19:00 · Artist F<br><span class="mut">advanced 9 of 9</span></div>
+         <div class="slot">20:30 · Artist C<br><span class="mut">advanced 7 of 9</span></div>
+         <div class="slot on">23:00 · Headliner A<br><span class="mut">advanced 6 of 9</span></div></div>
+        <div class="box"><h4>Stage B</h4>
+         <div class="slot">18:00 · Artist K<br><span class="mut">offer sent</span></div>
+         <div class="slot">21:00 · Artist M<br><span class="mut">advanced 4 of 9</span></div>
+         <div class="slot">00:30 · Artist D<br><span class="mut">contract signed</span></div></div>
+        <div class="box"><h4>Beach stage</h4>
+         <div class="slot">17:00 · DJ set<br><span class="mut">local, no travel</span></div>
+         <div class="slot">22:00 · Artist P<br><span class="mut">advanced 8 of 9</span></div>
+         <div class="slot">open slot<br><span class="mut">2 offers out</span></div></div>
+       </div>
+       <div class="box"><h4>Headliner A · advancing 6 of 9</h4>
+        <div class="ck"><i class="y"></i>Contract signed · deposit 50% paid</div>
+        <div class="ck"><i class="y"></i>Technical rider received</div>
+        <div class="ck"><i class="y"></i>Hospitality rider received</div>
+        <div class="ck"><i class="y"></i>Hotel · 3 rooms, 7–9 July</div>
+        <div class="ck"><i class="y"></i>Stage plot approved by production</div>
+        <div class="ck"><i class="y"></i>Guest list · 12 of 20</div>
+        <div class="ck"><i></i>Flights · waiting for the agent</div>
+        <div class="ck"><i></i>Ground transport</div>
+        <div class="ck"><i></i>Credentials · 14 requested, quota 16</div>
+        <div class="row"><span class="mut">Flights chased by email · logged by the artist liaison 2 h ago</span><span class="btn2">Send advancing sheet</span></div>
+       </div>
+      </div>
+     </div>
+    </div></div>
+   </div>
+
+   <div>
+    <div class="wfh"><h3>Site &amp; production</h3><span class="mut sm">The site map as layers, and today's deliveries at the docks during build week</span></div>
+    <div class="scroll"><div class="wf">
+     <div class="bar"><i></i><i></i><i></i><span>uan · Beach, Please! 2027 · Site</span></div>
+     <div class="main">
+      <div class="ttl"><div class="tabs"><span class="on">Map</span><span>Build &amp; break</span><span>Deliveries</span><span>Equipment</span><span>Permits</span></div><span class="btn">Book a dock slot</span></div>
+      <div class="two">
+       <div>
+        <div class="tabs" style="margin-bottom:8px"><span class="on">Stages</span><span class="on">Bars</span><span>Toilets</span><span class="on">Power</span><span>Medical</span><span class="on">Gates</span><span class="on">Docks</span></div>
+        <div class="map">
+         <div class="s" style="left:4%;top:8%;width:30%;height:28%">Main stage</div>
+         <div class="s" style="left:58%;top:10%;width:22%;height:22%">Stage B</div>
+         <div class="s" style="left:40%;top:66%;width:22%;height:24%">Beach stage</div>
+         <div style="left:38%;top:12%;width:15%;height:14%">Bar 1–4</div>
+         <div style="left:6%;top:52%;width:16%;height:14%">Bar 5–8</div>
+         <div class="d" style="left:72%;top:52%;width:22%;height:14%">Generator 2 · 800 kVA</div>
+         <div class="h" style="left:84%;top:78%;width:13%;height:14%">Dock 1</div>
+         <div style="left:2%;top:80%;width:20%;height:14%">North gates 1–6</div>
+        </div>
+       </div>
+       <div class="box"><h4>Deliveries · Tue 6 July</h4>
+        <div class="row"><span>08:00 · Dock 1<br><span class="mut">Stage rigging · 3 trucks</span></span><span class="tag g">on site</span></div>
+        <div class="row"><span>10:30 · Dock 1<br><span class="mut">LED wall · 2 trucks</span></span><span class="tag s">at South gate</span></div>
+        <div class="row"><span>13:00 · Dock 2<br><span class="mut">Bar fridges · 1 truck</span></span><span class="tag">booked</span></div>
+        <div class="row"><span>15:00 · Dock 1<br><span class="mut">Fencing · 4 trucks</span></span><span class="tag r">late, no reply</span></div>
+        <div class="row"><span class="mut">Production books slots for suppliers; drivers get a vehicle pass with the slot</span></div>
+       </div>
+      </div>
+     </div>
+    </div></div>
+   </div>
+
+   <div>
+    <div class="wfh"><h3>Workforce</h3><span class="mut sm">Coverage by role and day for every department, and the volunteer funnel that feeds it</span></div>
+    <div class="scroll"><div class="wf">
+     <div class="bar"><i></i><i></i><i></i><span>uan · Beach, Please! 2027 · Workforce</span></div>
+     <div class="main">
+      <div class="ttl"><div class="tabs"><span class="on">Coverage</span><span>Rotas</span><span>Applications</span><span>Onboarding</span><span>Meals &amp; beds</span><span>Hours</span></div><span class="btn">Fill gaps</span></div>
+      <div class="two">
+       <div class="box"><h4>People needed per day · filled of needed</h4>
+        <div class="rota">
+         <div class="hd rl">Role</div><div class="hd">Wed 7</div><div class="hd">Thu 8</div><div class="hd">Fri 9</div><div class="hd">Sat 10</div><div class="hd">Sun 11</div>
+         <div class="rl">Gate scanners</div><div class="ok">165/165</div><div class="ok">165/165</div><div class="ok">165/165</div><div>150/165</div><div>142/165</div>
+         <div class="rl">Security</div><div class="ok">300/300</div><div class="ok">300/300</div><div class="ok">300/300</div><div class="ok">300/300</div><div class="ok">300/300</div>
+         <div class="rl">Bar staff</div><div class="lo">48/140</div><div class="lo">55/140</div><div class="lo">61/140</div><div class="lo">57/140</div><div class="lo">44/140</div>
+         <div class="rl">Cleaning</div><div>80/95</div><div>80/95</div><div>78/95</div><div>78/95</div><div>70/95</div>
+         <div class="rl">Info volunteers</div><div>40/60</div><div>44/60</div><div>44/60</div><div>40/60</div><div>31/60</div>
+        </div>
+       </div>
+       <div class="box"><h4>Volunteers</h4>
+        <div class="fun"><div>Applied<b>2,140</b></div><div>Screened<b>1,320</b></div><div>Offered<b>900</b></div><div>Ready<b>410</b></div></div>
+        <div class="row" style="margin-top:8px"><span>Ready = contract, training and photo done</span></div>
+        <div class="row"><span>No paperwork, no credential</span><span class="tag s">rule</span></div>
+        <div class="row"><span>Meals booked</span><span>3,620 vouchers</span></div>
+        <div class="row"><span>Staff camping</span><span>380 of 450 beds</span></div>
+       </div>
+      </div>
+     </div>
+    </div></div>
+   </div>
+
+   <div>
+    <div class="wfh"><h3>Budget</h3><span class="mut sm">Each department's budget against what is committed and spent, with ticket income from live sales</span></div>
+    <div class="scroll"><div class="wf">
+     <div class="bar"><i></i><i></i><i></i><span>uan · Beach, Please! 2027 · Budget</span></div>
+     <div class="main">
+      <div class="ttl"><div class="tabs"><span class="on">Overview</span><span>Purchase orders</span><span>Invoices</span><span>Payments</span><span>Forecast</span></div><span class="btn">New order</span></div>
+      <div class="two">
+       <div class="box"><h4>Departments · committed (dark) and spent (pale) of budget</h4>
+        <div class="barl"><b>Artists</b><div class="track"><i style="width:71%"></i><u style="width:22%"></u></div><span>€5.9M of €8.3M</span></div>
+        <div class="barl"><b>Production</b><div class="track over"><i style="width:100%"></i><u style="width:30%"></u></div><span>€3.4M of €3.3M</span></div>
+        <div class="barl"><b>Workforce</b><div class="track"><i style="width:38%"></i><u style="width:5%"></u></div><span>€0.7M of €1.8M</span></div>
+        <div class="barl"><b>Safety &amp; medical</b><div class="track"><i style="width:44%"></i><u style="width:10%"></u></div><span>€0.4M of €0.9M</span></div>
+        <div class="barl"><b>Marketing</b><div class="track"><i style="width:63%"></i><u style="width:41%"></u></div><span>€0.8M of €1.2M</span></div>
+       </div>
+       <div class="box"><h4>Income</h4>
+        <div class="row"><span>Tickets sold</span><b>€14.6M</b></div>
+        <div class="row"><span>Forecast at today's pace</span><b>€22.1M</b></div>
+        <div class="row"><span>Resale fees</span><span>€0.2M</span></div>
+        <div class="row"><span>Traders' commission (est.)</span><span>€1.1M</span></div>
+        <div class="row"><span>Sponsors, signed</span><span>€2.4M</span></div>
+        <div class="row"><span class="mut">Ticket figures come from the Tickets module or the outside-ticketing connector</span></div>
+       </div>
+      </div>
+      <div class="box"><h4>Orders waiting · 3</h4>
+       <div class="row"><span>PO-0412 · Stage rigging · €42,000 · over line by €4,000</span><span><span class="tag s">finance director</span> <span class="btn">Review</span></span></div>
+       <div class="row"><span>PO-0415 · Radios, 400 units rental · €18,600</span><span class="tag">head of production</span></div>
+       <div class="row"><span>Invoice INV-88 · Medical services · matched to PO-0377</span><span class="tag g">ready to pay</span></div>
+      </div>
+     </div>
+    </div></div>
+   </div>
+
+   <div>
+    <div class="wfh"><h3>Show control</h3><span class="mut sm">The control room's board on show day, and the field app a bar lead carries</span></div>
+    <div class="scroll"><div class="flex" style="min-width:1120px">
+     <div class="wf" style="flex:1;min-width:860px">
+      <div class="bar"><i></i><i></i><i></i><span>uan · Beach, Please! 2027 · Show control · Fri 9 July</span></div>
+      <div class="main">
+       <div class="ttl"><div class="tabs"><span class="on">Board</span><span>Log</span><span>Incidents</span><span>Weather</span><span>Risks</span></div><span class="btn">New log entry</span></div>
+       <div class="two">
+        <div class="box"><h4>People in each area, from gate and zone scans</h4>
+         <div class="barl"><b>Main stage</b><div class="track over"><i style="width:84%"></i></div><span>38,000 / 45,000</span></div>
+         <div class="barl"><b>Stage B</b><div class="track"><i style="width:56%"></i></div><span>11,200 / 20,000</span></div>
+         <div class="barl"><b>Beach stage</b><div class="track"><i style="width:41%"></i></div><span>6,100 / 15,000</span></div>
+         <div class="barl"><b>Golden Circle</b><div class="track over"><i style="width:91%"></i></div><span>7,300 / 8,000</span></div>
+         <div class="row" style="margin-top:6px"><span>Wind 48 km/h, forecast 55 at 23:00 · stage limit 60</span><span class="tag s">watch</span></div>
+        </div>
+        <div class="box"><h4>Log</h4>
+         <div class="row"><span>21:14 · Medical · Beach stage front</span><span class="tag r">open</span></div>
+         <div class="row"><span>21:09 · North gate 3 queue 22 min</span><span class="tag g">coordinator on it</span></div>
+         <div class="row"><span>20:52 · Bar 6 out of cups</span><span class="tag g">resolved</span></div>
+         <div class="row"><span>20:40 · Lost child, reunited at Info</span><span class="tag g">resolved</span></div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="phone">
+      <div class="ntch"></div>
+      <b>Bar 6 · Fri</b><div class="mut">Shift 18:00–02:00 · checked in</div>
+      <div class="big">Report something</div>
+      <div class="tile">Radio · channel 4</div>
+      <div class="tile">My team · 14 on shift, 2 late</div>
+      <div class="tile">Stock request<br><span class="mut">cups, ice, CO₂</span></div>
+      <div class="tile">Works offline · syncs when back</div>
+     </div>
+    </div></div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<section id="rules" class="band">
+ <div class="in">
+  <h2>How we build it</h2>
+  <p class="lead">Rules for every screen we build from here, in the product and in the demo alike.</p>
+  <div class="cols">
+   <div class="card dark"><h3>No AI-written content in the product</h3><p class="sm">No generated text, fields or figures on any screen. The assistant answers in its panel and in Telegram; what it proposes becomes data only when a person applies it with a button.</p></div>
+   <div class="card"><h3>Every field and button earns its place</h3><p class="sm">Each one is something an organizer uses in a real week. If we can't name who uses it and when, it isn't built.</p></div>
+   <div class="card"><h3>Every section earns its place</h3><p class="sm">A section exists because it saves someone time or a mistake. No explanatory panels, no sections that only look good in a pitch.</p></div>
+   <div class="card"><h3>The demo holds only real data</h3><p class="sm">Demo records have the shape and amount of real ones: people, suppliers, contracts, shifts. Nothing in the demo that the product wouldn't hold in the field.</p></div>
+   <div class="card"><h3>Functional, end to end</h3><p class="sm">Every button does what it says, through the real database functions, with rights checked and audited. No mock screens behind the buttons.</p></div>
+   <div class="card sun"><h3>First job of step 0</h3><p class="sm">Go through today's console and showcase data against these rules, and list what stays, what changes and what goes before anything new is added.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="roadmap" class="band alt">
+ <div class="in">
+  <h2>All eight steps are built</h2>
+  <p class="lead">Each step ships in the prototype the way the platform concept did, with tests and both languages. All eight were built locally on 12–13 December, including everything the team asked for: departments and budgets, invoices and contracts read from a photo, changes to another department only through its head with one history per department, and last the show day: the control room's board, traders and sponsors, e-Factura and bank statements. Nothing is deployed yet.</p>
+  <div class="road">
+   <div class="step"><span class="n">Step 0 · stand alone · built</span><h3>Its own product, its own rights</h3><ul><li>Own address and app shell, organization first</li><li>Roles per module, scopes, hidden information classes</li><li>Edition and season as the main records</li><li>A stub connector for outside ticketing</li></ul><div class="exit">Done when a festival can use the workspace without selling tickets through us, and every role sees only its part.</div></div>
+   <div class="step"><span class="n">Step 1 · the biggest daily pain · built</span><h3>Docs and notes</h3><ul><li>Spaces, blocks, databases, views, templates</li><li>Pages, uploaded files and their versions; exports</li><li>Sharing by person, team or role; read receipts</li><li>History, compare, restore; signed-off versions</li><li>Bulk import of today's folders</li></ul><div class="exit">Done when the Beach, Please! 2027 team stops emailing files to each other.</div></div>
+   <div class="step"><span class="n">Step 2 · reach the team · built</span><h3>Telegram</h3><ul><li>The bot, and linking from the profile</li><li>Telegram as a notification channel, Acknowledge on critical alerts</li><li>The assistant in the bot, with Apply and approvals</li><li>Built on today's features and the docs: prices, plan, gates, pages</li></ul><div class="exit">Done when a price approval is decided and a gate alert acknowledged from Telegram.</div></div>
+   <div class="step"><span class="n">Step 3 · most reuse · built</span><h3>Workforce and budget</h3><ul><li>Shifts for every department, coverage view</li><li>Volunteers as records, imports; paperwork gates credentials</li><li>Department budgets, orders through approval policies</li><li>Invoices matched to orders; income from tickets</li></ul><div class="exit">Done when one NIBIRU edition's crew and spending run here.</div></div>
+   <div class="step"><span class="n">Step 4 · new domains · built</span><h3>Lineup and production</h3><ul><li>Pipeline, offers, contracts, fees (hidden by default)</li><li>Advancing sheets kept by the artist liaison</li><li>Running order on the site's stages</li><li>Build schedule, dock slots, equipment</li></ul><div class="exit">Done when advancing for Beach, Please! needs no spreadsheet.</div></div>
+   <div class="step"><span class="n">Step 5 · the team's first ask · built</span><h3>Departments and budgets</h3><ul><li>Departments as the top level of each edition's teams</li><li>Envelopes per department, lines per team, adding up to one budget</li><li>The approved baseline, then transfers with a reason and approval</li><li>A department page: plan, schedule, budget left, invoices due</li><li>Read wide: everyone sees every department's totals</li></ul><div class="exit">Done when each Beach, Please! 2027 head sees what their department has, has spent and has left, and the totals add up to finance's budget.</div></div>
+   <div class="step"><span class="n">Step 6 · the AI the team asked for · built</span><h3>Invoices and contracts</h3><ul><li>Records with their files, per department and team</li><li>A photo or PDF in UAN or Telegram, read by Claude</li><li>Checks, matching to contract, order, line and team</li><li>Paid, unpaid, overdue; a calendar of payments due</li><li>Contracts with payment schedules that expect their invoices</li></ul><div class="exit">Done when a photo sent to the bot ends up, without typing, on the right line waiting for the right approval.</div></div>
+   <div class="step"><span class="n">Step 7 · no accidents · built</span><h3>Changes by request, and history</h3><ul><li>Suggestions in another department's pages</li><li>Proposed dates, owners and tasks in its plan</li><li>Approved by its head in UAN or Telegram</li><li>History per department, page and decision; export</li></ul><div class="exit">Done when nobody can change another department's plan or page without its head approving, and every change can be traced.</div></div>
+   <div class="step"><span class="n">Step 8 · show day · built</span><h3>Vendors, show control, connectors</h3><ul><li>The control room's board: one log written once, incidents and gate alerts in it, people per area against capacity (85% warns, 95% stops entries), weather readings against the edition's limits</li><li>Traders on pitches with rent, commission on takings, papers and staff credentials; sponsors with what they pay and every promise ticked with proof</li><li>e-Factura XML read exactly, no AI, filed like a photo; bank statements matched to invoices, traders and sponsors; the accountant's export and hours for payroll</li></ul><div class="exit">Done when a show day runs from the control-room board and nobody types a number twice.</div></div>
+  </div>
+  <h3 style="margin-top:28px">What doesn't change</h3>
+  <div class="keep"><span>The seven-step change path</span><span>Roles and approval routing up the hierarchy</span><span>Append-only audit log</span><span>The AI reads and proposes; people approve, pay and sign, in UAN and in Telegram</span><span>Gate and field work offline</span><span>Romanian and English</span><span>Every ticketing mechanism in CLAUDE.md</span></div>
+ </div>
+</section>
+
+<section id="decisions" class="band">
+ <div class="in">
+  <h2>Decided on 12 December</h2>
+  <div class="dec">
+   <div class="d"><div><h3>Our ticketing is not required</h3></div><div class="rec"><b>Decision</b>UAN works without our ticketing, but it brings in the festival's ticket data from their provider (EPS): sales, ticket lists and scans.</div></div>
+   <div class="d"><div><h3>Festivals only, for now</h3></div><div class="rec"><b>Decision</b>Prove the concept on festival editions, Beach, Please! 2027 first. Seasons of nights come later.</div></div>
+   <div class="d"><div><h3>The boundary</h3></div><div class="rec"><b>Decision</b>Build plan, budgets and orders, rotas, volunteer records and contract tracking. Connect the ledger, e-Factura, payroll, employment and the directory.</div></div>
+   <div class="d"><div><h3>The assistant only suggests</h3></div><div class="rec"><b>Decision</b>It suggests and recommends; nothing happens without a person's tap.</div></div>
+   <div class="d"><div><h3>Telegram, mainly in groups</h3></div><div class="rec"><b>Decision</b>Private chats and groups both work; the target is one group per team, each with its own decisions, tasks and timeline.</div></div>
+   <div class="d"><div><h3>Docs are ours</h3></div><div class="rec"><b>Decision</b>We build the docs layer ourselves.</div></div>
+   <div class="d"><div><h3>The name is UAN</h3></div><div class="rec"><b>Decision</b>The organizer product is called UAN.</div></div>
+  </div>
+  <h2 style="margin-top:40px">From the team, 13 December</h2>
+  <div class="dec">
+   <div class="d"><div><h3>Budgets, invoices and contracts come first</h3><p class="sm mut">The team called them the key parts.</p></div><div class="rec"><b>From the team</b>Steps 5 and 6 above, before vendors and show control.</div></div>
+   <div class="d"><div><h3>Read wide, change your own</h3><p class="sm mut">Seeing other departments is fine; changing them needs their head.</p></div><div class="rec"><b>From the team</b>Open reading across departments, except private pages, personal data and fees; changes elsewhere go through a proposal.</div></div>
+   <div class="d"><div><h3>Telegram stays</h3><p class="sm mut">WhatsApp is their daily channel; Telegram, with bots, is the next best.</p></div><div class="rec"><b>From the team</b>Keep building on the Telegram bot and groups.</div></div>
+   <div class="d"><div><h3>The photo is the tap</h3><p class="sm mut">This refines “the assistant only suggests”: the team wants to send an invoice and forget it.</p></div><div class="rec"><b>Decision</b>Sending a document is the person's request to file it. UAN files what matches without asking, asks the sender once about anything uncertain, and only proposes a contract for a person to check. Approving, paying and signing stay with people.</div></div>
+   <div class="d"><div><h3>A department is a top-level team</h3><p class="sm mut">Instead of a separate structure next to teams.</p></div><div class="rec"><b>Decision</b>The teams we have nest already; the top level becomes the department, its lead the head, and budget lines move from a free-text department name to a team.</div></div>
+   <div class="d"><div><h3>Built around the departments</h3><p class="sm mut">After all eight steps, UAN was cleared of what the team doesn't use and reorganised around what they said matters most.</p></div><div class="rec"><b>Done, 13 December</b>An edition opens on its departments: the budget approved, committed and paid, each department's money and work, what comes next and what waits for you. Each department's page holds its tasks, money, invoices, requests, history, pages and people, and opens its own tools (the line-up's booking, production's build and deliveries, the bars' traders and crew, security's gates). The plan is one list filtered by department. The dashboard, the group's rules, the organization page, the assistant's floating button and the ticket brief are out of the way; ticket sales sit in one tab.</div></div>
+   <div class="d"><div><h3>The festival's own departments</h3><p class="sm mut">Sebastian's list of key roles and teams, set up in the demo.</p></div><div class="rec"><b>Done, 13 December</b>Ten departments, each with a head who signs in with a demo PIN, a small team, its plan, a planning page and its share of the budget: General management, Event organization, Production and site, Line-up, F&amp;B, Sales, PR and communication, Brand partnerships, Social media and ads, Operations (security, medical, volunteers, cleaning, accreditation, transport and the authorities). Every head opens their department's tools from its page. The demo's names are invented.</div></div>
+   <div class="d"><div><h3>Each person sees their own work</h3><p class="sm mut">Sign-in, screens and people, by role.</p></div><div class="rec"><b>Done, 13 December</b>In the demo you sign in by choosing a department and a person. Home opens on that person's department: its money, open steps, what comes next, its documents and its tools; the edition shows only the tabs their work needs, while the database still checks every action. People is an organization chart of the edition: search, who reports to whom, and a card per person with their work contact and a direct message on Telegram. Each department has a working document of its own (the weekly heads' meeting, permits, the build by day, vendor rules, customer answers, media accreditation, partner activations, posting during the festival, radio channels).</div></div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st={b:['c-built','Built'],e:['c-ext','Extend'],n:['c-new','New']};
+const mods=[
+ ['Lineup & artists','n','From the first offer to the encore: who plays where and when, and everything their team needs.','Artist, offer, contract, performance, rider, travel','Booker, artist liaison','Agents, tour managers','Plan steps, approvals, credentials, budget lines'],
+ ['Production & site','n','The physical festival: stages, power and water, the build and break, what arrives at which dock and when.','Asset, delivery slot, build milestone, permit','Head of production, site managers','Suppliers, drivers','Site map, plan, vehicle credentials'],
+ ['Vendors & partners','n','Who trades on site, where, and on what terms; what each sponsor was promised and whether they got it.','Application, pitch, commission, deliverable','Vendor manager, partnerships','Traders, sponsors','Site map, approvals, credentials, budget'],
+ ['Workforce & volunteers','e','Every shift on site, not only the gates: rotas, imported applications, paperwork, meals, beds and hours.','Shift (all roles), application, onboarding paper','Department leads, volunteer coordinator','Volunteers, agency crews','People, teams, gate shifts, credentials'],
+ ['Budget & purchasing','e','The festival’s money beyond tickets: department budgets, orders, invoices and payments, against live ticket income.','Budget line, purchase order, invoice, payment','Finance director, department heads','Suppliers (orders and invoices by email)','Approval policies, settlement, audit'],
+ ['Show control & safety','e','Show day from one room: a site-wide log, incidents, people per area, weather limits and the risk register.','Log entry, incident, area count, risk','Safety officer, control room','Police, medical, fire (briefed, no access)','Live board, alerts, escalation, scans'],
+ ['Access & accreditation','b','Who may enter which area on which day, for staff, artists, crew and press.','Credential, credential type, quota','Accreditation office','Holders get a credential, not an account','Already built (016)'],
+ ['Ticketing & fans','b','Selling, resale and the gate, as built; optional when the festival keeps another ticketing system.','Ticket, type, wave, listing, order','Ticketing manager','Fans (fan app only)','Already built (001–020)']
+];
+document.getElementById('mods').innerHTML=mods.map(m=>`<div class="mod"><div class="hd"><h3>${esc(m[0])}</h3><span class="chip ${st[m[1]][0]}">${st[m[1]][1]}</span></div><p>${esc(m[2])}</p><dl><dt>Records</dt><dd>${esc(m[3])}</dd><dt>Inside</dt><dd>${esc(m[4])}</dd><dt>Contacts</dt><dd>${esc(m[5])}</dd><dt>Reuses</dt><dd>${esc(m[6])}</dd></dl></div>`).join('');
+
+const mcols=['Lineup','Production','Workforce','Access','Tickets','Vendors','Budget','Show control','Docs'];
+const lvl={Manage:'l3',Edit:'l2',Approve:'l2',Own:'l1',Request:'l1',Report:'l1',Scan:'l1',Space:'l2',Shared:'l1',View:'lv',Summary:'lv','—':'l0'};
+const mrows=[['Owner','Manage Manage Manage Manage Manage Manage Manage Manage Manage'],['Brand admin','Manage Manage Manage Manage Manage Manage Approve Manage Manage'],['Finance director','View View View Summary View View Manage — Shared'],['Edition manager','Manage Manage Manage Manage Manage Manage Edit Manage Manage'],['Head of production','Summary Manage Own Request Summary View Own Report Space'],['Artist liaison','Edit View — Request — — — Report Shared'],['Access coordinator','— View Own Edit View — — Edit Shared'],['Team lead','— — Own — — — — Report Shared'],['Scanner','— — — Scan — — — Report Shared'],['Board viewer','Summary Summary Summary Summary Summary Summary Summary Summary Shared']];
+document.getElementById('mx').innerHTML='<div class="h">Role</div>'+mcols.map(c=>`<div class="h">${c}</div>`).join('')+mrows.map(m=>`<div class="r">${esc(m[0])}</div>`+m[1].split(' ').map(v=>`<div class="c ${lvl[v]}">${v}</div>`).join('')).join('');
+const ph=[['Plan','deals, budget'],['On sale','announce, waves'],['Advance','riders, rotas'],['Build','site goes up'],['Show','gates open'],['Close','break, settle']];
+const lv=['quiet','light','busy','peak'];
+const rows=[['Lineup & artists',[3,2,3,1,3,1]],['Budget & purchasing',[3,2,2,3,1,3]],['Ticketing & fans',[1,3,2,1,2,2]],['Workforce',[0,1,3,3,3,1]],['Production & site',[1,1,3,3,2,3]],['Vendors & partners',[1,2,3,2,2,2]],['Access',[0,0,2,3,3,0]],['Show control',[1,0,2,2,3,1]]];
+document.getElementById('heat').innerHTML='<div class="h"></div>'+ph.map(p=>`<div class="h"><b>${p[0]}</b>${p[1]}</div>`).join('')+rows.map(r=>`<div class="r">${esc(r[0])}</div>`+r[1].map(v=>`<div class="c l${v}">${lv[v]}</div>`).join('')).join('');
+}
+</script>
+</body>
+</html>

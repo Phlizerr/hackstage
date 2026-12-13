@@ -1,0 +1,19 @@
+# secrets: never commit
+.owner_pin
+.lt_key
+deliver/nibiru-setup.sql
+deliver/onsale.js
+.env
+.env.*
+.vercel/
+supabase/.temp/
+
+# local
+tools/node_modules/
+tools/shots/
+loadtest/nibiru-loadtest-result.json
+nibiru-loadtest-result.json
+.DS_Store
+
+.telegram_token
+.anthropic_key

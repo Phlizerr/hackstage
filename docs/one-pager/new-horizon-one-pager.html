@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New Horizon · One-pager</title>
+<style>
+  @font-face { font-family: 'Geist'; src: url('../../web/fonts/Geist-Variable.woff2') format('woff2'); font-weight: 100 900; }
+  @page { size: A4; margin: 0; }
+  :root { --ink: #111214; --ink-2: #3a3b3f; --muted: #6b6a66; --line: #e7e6e1; --sun: #ff5a1f; --sunken: #f2f1ec; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: 'Geist', system-ui, sans-serif; color: var(--ink); font-size: 9.2pt; line-height: 1.36;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 12mm 14mm 10mm; display: flex; flex-direction: column; overflow: hidden; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--ink); padding-bottom: 3.5mm; }
+  .brand { display: flex; align-items: center; gap: 3mm; }
+  .sun { width: 8mm; height: 8mm; border-radius: 50%; background: var(--sun); }
+  h1 { margin: 0; font-size: 21pt; letter-spacing: -0.02em; line-height: 1; }
+  .tag { margin: 1.2mm 0 0; color: var(--ink-2); font-size: 10pt; }
+  .meta { white-space: nowrap; text-align: right; color: var(--muted); font-size: 8.4pt; line-height: 1.45; }
+  .lead { font-size: 10.2pt; line-height: 1.38; margin: 3.5mm 0 0; color: var(--ink); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; }
+  section { margin-top: 4.6mm; }
+  h2 { font-size: 10.5pt; margin: 0 0 2mm; padding-bottom: 1.2mm; border-bottom: 1px solid var(--line); display: flex; gap: 2mm; align-items: baseline; }
+  h2 .n { color: var(--sun); font-weight: 700; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { margin: 0 0 1.3mm; padding-left: 3.2mm; position: relative; }
+  li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: var(--sun); }
+  b { font-weight: 640; }
+  .months { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2mm; }
+  .m { background: var(--sunken); border-radius: 2.5mm; padding: 1.8mm 2.4mm; }
+  .m .when { font-size: 7.8pt; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .m .what { font-weight: 640; margin: 0.3mm 0 0.6mm; }
+  .m .done { margin-top: 1.2mm; font-size: 8pt; color: var(--muted); }
+  .plan-lead { margin: 0 0 2.2mm; color: var(--ink-2); }
+  .m p { margin: 0; color: var(--ink-2); font-size: 8.4pt; line-height: 1.33; }
+  .m.key { background: #ffe9df; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 1.4mm 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.role { width: 34%; font-weight: 640; padding-right: 3mm; }
+  td.from { width: 18mm; color: var(--muted); white-space: nowrap; text-align: right; }
+  .note { color: var(--ink-2); margin: 2mm 0 0; }
+  .numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm; margin-bottom: 2.4mm; }
+  .num { border: 1px solid var(--line); border-radius: 2.5mm; padding: 1.8mm 2.4mm; }
+  .num strong { display: block; font-size: 13pt; letter-spacing: -0.01em; }
+  .num span { color: var(--muted); font-size: 8pt; line-height: 1.25; display: block; }
+  footer { margin-top: auto; padding-top: 3mm; border-top: 1px solid var(--line); color: var(--muted); font-size: 8pt; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="brand"><div class="sun"></div><h1>New Horizon</h1></div>
+      <p class="tag">Next-generation ticketing and event operations</p>
+    </div>
+    <div class="meta">Sebastian Irinciuc · December 2026<br>Working prototype: nibiru-ticket-demo.vercel.app</div>
+  </header>
+
+  <p class="lead">Getting a ticket becomes fair, bots and scalpers gain nothing, and you run every event, from a 250-seat night to Beach, Please!, from one workspace. The prototype works today; production follows in six months.</p>
+
+  <div class="grid">
+    <section>
+      <h2><span class="n">1</span> What makes it next-gen</h2>
+      <ul>
+        <li><b>Fair access, not a click race.</b> Everyone who arrives before the start gets a random place; speed and bots gain nothing.</li>
+        <li><b>Official resale with a ceiling.</b> Capped at 100–150% of face value, ticket reissued to the buyer. You earn 5% of every resale; scalping stops paying.</li>
+        <li><b>Tickets that can't be copied.</b> The QR changes every 15 seconds; the gate works offline.</li>
+        <li><b>One workspace.</b> Events, sales, team, access, shifts and money, with roles, approvals and an audit trail.</li>
+        <li><b>An assistant that knows the event.</b> It proposes next steps; a person decides.</li>
+        <li><b>Steered live.</b> Change the pace, pause or message everyone waiting, during the release.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="n">2</span> 100,000 people in 10 minutes</h2>
+      <div class="numbers">
+        <div class="num"><strong>0</strong><span>database calls from fans who are waiting</span></div>
+        <div class="num"><strong>~170/s</strong><span>fans let in to buy, paced by checkout health</span></div>
+        <div class="num"><strong>0</strong><span>tickets oversold, guaranteed by the database</span></div>
+      </div>
+      <ul>
+        <li><b>The crowd waits at the network edge,</b> not on our servers, and is shuffled at random at the start.</li>
+        <li><b>Bots</b> face an invisible human check, limits per network, a puzzle per device, one place per account and a registration draw for big events. Suspicious traffic is moved to the back.</li>
+        <li><b>Failed payments</b> cost a retry, never the ticket: a 10-minute hold, no double charges, unpaid tickets back in stock in seconds, late payments refunded automatically, a second payment provider if the bank fails.</li>
+        <li><b>Rehearsed</b> at 100,000 fans before every big release.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section>
+    <h2><span class="n">3</span> The first 6 months</h2>
+    <p class="plan-lead">Everything is built and tested away from production; a month closes only when its check passes.</p>
+    <div class="months">
+      <div class="m"><div class="when">Month 1</div><div class="what">Foundations</div><p>Architecture, the data model from the prototype, test environment, monitoring; bank and hosting contracts.</p><p class="done">Done when the prototype's rules run on staging</p></div>
+      <div class="m"><div class="when">Month 2</div><div class="what">Selling and payment</div><p>Stock, holds, orders, accounts; card payments with 3-D Secure in the bank's sandbox; email and PDF tickets.</p><p class="done">Done when a full order passes the sandbox</p></div>
+      <div class="m"><div class="when">Month 3</div><div class="what">Console and access</div><p>Events, tickets, team, roles and approvals; settlement and e-invoicing; the offline gate scanner.</p><p class="done">Done when a test event runs from sale to settlement</p></div>
+      <div class="m"><div class="when">Month 4</div><div class="what">Big releases</div><p>The queue on Cloudflare's network, the draw, admission pacing, bot protection, live release control.</p><p class="done">Done when a 10,000-user load test passes</p></div>
+      <div class="m"><div class="when">Month 5</div><div class="what">The year-long sale</div><p>Instalments, promo codes, resale with seller payouts, Apple and Google Wallet; external security audit.</p><p class="done">Done when 100,000 users with injected faults pass</p></div>
+      <div class="m key"><div class="when">Month 6</div><div class="what">Production launch</div><p>Audit fixes, the production environment, real test payments, training the NIBIRU team, a full dress rehearsal.</p><p class="done">Done when the platform is live and the first real event is on sale</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span> The team: five people</h2>
+    <table>
+      <tr><td class="role">Sebastian Irinciuc, founder</td><td>Vision, plan, priorities, the partnership; coordinates the build.</td><td class="from">now</td></tr>
+      <tr><td class="role">Backend and Payments Lead</td><td>Database, orders, payments (BT iPay + backup), invoices.</td><td class="from">month 1</td></tr>
+      <tr><td class="role">Security and Reliability Engineer</td><td>Waiting room, bot defense, infrastructure, load tests.</td><td class="from">month 1</td></tr>
+      <tr><td class="role">Fan Platform Engineer</td><td>Everything fans touch: buying, wallet, resale, gate scanner.</td><td class="from">month 1</td></tr>
+      <tr><td class="role">Organizer Platform Engineer</td><td>The console: events, team, access, money, the assistant.</td><td class="from">month 2</td></tr>
+    </table>
+    <p class="note">All engineers are senior; the security audit and legal advice are external. Budget for six months: <span style="white-space:nowrap">€150,000–235,000 (estimate).</span></p>
+  </section>
+
+  <footer><span>New Horizon · confidential</span><span>Prototype payments are simulated; no real money moves.</span></footer>
+</div>
+</body>
+</html>

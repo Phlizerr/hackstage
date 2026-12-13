@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>New Horizon · Prezentare pentru NIBIRU</title>
+<style>
+  @font-face { font-family: 'Geist'; src: url('../../web/fonts/Geist-Variable.woff2') format('woff2'); font-weight: 100 900; }
+  @page { size: A4; margin: 0; }
+  :root { --ink: #16171a; --ink-2: #3d3e42; --muted: #75746f; --line: #dddcd6; --soft: #f4f3ef; --sun: #ff5a1f; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: 'Geist', system-ui, sans-serif; color: var(--ink); font-size: 8.4pt; line-height: 1.34;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; hyphens: manual; }
+  .page { width: 210mm; height: 297mm; padding: 11mm 16mm 7mm; display: flex; flex-direction: column; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-start; }
+  .logo { display: flex; align-items: center; gap: 2.4mm; font-weight: 650; font-size: 11pt; letter-spacing: -0.01em; }
+  .logo i { width: 4.2mm; height: 4.2mm; border-radius: 50%; background: var(--sun); display: block; }
+  .meta { text-align: right; color: var(--muted); font-size: 7.8pt; line-height: 1.5; }
+
+  .title { margin: 5mm 0 0; }
+  .kicker { font-size: 7.8pt; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 1.4mm; }
+  h1 { font-size: 16pt; line-height: 1.18; letter-spacing: -0.015em; margin: 0; font-weight: 650; max-width: 172mm; }
+  .intro { font-size: 9.2pt; line-height: 1.45; color: var(--ink-2); margin: 2.4mm 0 0; }
+
+  section { margin-top: 3.4mm; }
+  h2 { font-size: 7.8pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
+    margin: 0 0 2mm; padding-bottom: 1.3mm; border-bottom: 1px solid var(--ink); }
+  p { margin: 0 0 1.8mm; color: var(--ink-2); }
+
+  .how { column-count: 2; column-gap: 8mm; }
+  .how div { color: var(--ink-2); break-inside: avoid; margin-bottom: 1.6mm; }
+  .how b, .steps b { color: var(--ink); font-weight: 600; }
+
+  ol.steps { margin: 0 0 1.6mm; padding: 0; list-style: none; counter-reset: s; column-count: 2; column-gap: 8mm; }
+  ol.steps li { counter-increment: s; position: relative; padding-left: 5mm; color: var(--ink-2); break-inside: avoid; margin-bottom: 1mm; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; color: var(--sun); font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 500; font-size: 7.6pt; color: var(--muted); padding: 0 0 1.2mm; border-bottom: 1px solid var(--line); }
+  td { padding: 0.9mm 3mm 0.9mm 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
+  td.m { width: 10mm; color: var(--muted); white-space: nowrap; }
+  .road td, .road th { padding-right: 4mm; }
+  .road td:last-child, .road th:last-child { padding-right: 0; }
+  .road th:nth-child(2), .road th:nth-child(3) { width: 50%; }
+  td.idle { color: var(--muted); }
+  td b { color: var(--ink); font-weight: 600; }
+  tr.phase td { color: var(--ink); font-weight: 600; padding-top: 2mm; border-bottom: 1px solid var(--line); }
+  tr.phase td span { color: var(--muted); font-weight: 400; }
+  tr.mark td { background: var(--soft); }
+  tr.mark td.m { box-shadow: inset 2px 0 0 var(--sun); padding-left: 2mm; }
+  .team td.name { width: 54mm; color: var(--ink); font-weight: 600; white-space: nowrap; }
+
+  .page + .page { break-before: page; }
+  .me { margin-top: 7mm; }
+  .me h1 { font-size: 20pt; }
+  .me .intro { margin-top: 2mm; text-wrap: balance; }
+  .work { margin-top: 7mm; border-top: 1px solid var(--ink); }
+  .item { display: grid; grid-template-columns: 52mm 1fr; column-gap: 9mm; padding: 9mm 0; border-bottom: 1px solid var(--line); }
+  .fig { font-size: 25pt; font-weight: 650; letter-spacing: -0.02em; line-height: 1; color: var(--ink); }
+  .fig small { display: block; font-size: 8.4pt; font-weight: 400; letter-spacing: 0; line-height: 1.4; color: var(--muted); margin-top: 2.2mm; }
+  .item .org { font-size: 7.8pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 1mm; }
+  .item h3 { font-size: 11.5pt; margin: 0 0 2mm; font-weight: 650; letter-spacing: -0.01em; }
+  .item p { font-size: 9pt; line-height: 1.5; margin: 0 0 1.6mm; }
+  .item a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--sun); }
+  footer { margin-top: auto; padding-top: 2.4mm; border-top: 1px solid var(--line); color: var(--muted); font-size: 7.4pt;
+    display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="logo"><i></i>New Horizon</div>
+    <div class="meta">Sebastian Irinciuc · decembrie 2026<br>Prototip: nibiru-ticket-demo.vercel.app</div>
+  </header>
+
+  <div class="title">
+    <h1>Platforma de ticketing atât pentru festivaluri, cât și pentru evenimente de dimensiuni mici și medii</h1>
+    <p class="intro">New Horizon este platforma prototip pe care o propun pentru a face accesul la bilete corect, pentru a elimina avantajul boților și pentru a reuni într-un singur loc organizarea fiecărui eveniment, de la o seară cu 250 de locuri la un spectacol NIBIRU până la un festival de dimensiunea Beach, Please!</p>
+  </div>
+
+  <section>
+    <h2>Ce înseamnă next-gen</h2>
+    <div class="how">
+      <div><b>Acces corect la bilete.</b> Platforma ajunge întâi la nivelul celei folosite în prezent și la standardul pieței; abia apoi aducem îmbunătățiri sau schimbăm procesul de cumpărare.</div>
+      <div><b>Revânzare oficială.</b> O nouă sursă de venit. Prețul este plafonat în funcție de eveniment și de etapa vânzării, iar platforma reține un procent din suma cerută de vânzător. Crește astfel LTV-ul fiecărui bilet și rata de participare.</div>
+      <div><b>Bilete care nu pot fi copiate sau falsificate.</b> Biletele sunt securizate în backend prin mecanisme de verificare și validare care funcționează online, dar și offline, în situațiile-limită.</div>
+      <div><b>O singură platformă pentru echipe.</b> Tot ce ține de un bilet se face în același loc: listarea evenimentului pe platforma oficială, planificarea valurilor de vânzare, verificarea biletelor la intrare și acreditările pentru parteneri.</div>
+      <div><b>Asistent pentru planificare.</b> Un asistent AI integrat ajută la planificarea evenimentelor și la managementul intern, ca fiecare proces să meargă mai ușor.</div>
+      <div><b>Control în timpul lansării.</b> Mesaje live, aprobări, gestionarea turelor și a echipelor, monitorizare în timp real.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>100.000 de oameni în 10 minute</h2>
+    <p>Mulți oameni într-o fereastră scurtă: o problemă pe care algoritmii și fluxurile actuale o rezolvă deja foarte bine.</p>
+    <ol class="steps">
+      <li><b>Sosirea pe site,</b> cu pagini care rezistă la trafic de vârf.</li>
+      <li><b>Verificări anti-bot în mai mulți pași:</b> fiecare filtru oprește alt tip de bot sau script înainte de sala de așteptare.</li>
+      <li><b>Sala de așteptare,</b> unde algoritmi de ordonare corectă dau fiecăruia aceeași șansă la același bilet.</li>
+      <li><b>Acces controlat la cumpărare,</b> fără supravânzare și fără două persoane pe același bilet.</li>
+      <li><b>Rezervare temporară</b> a biletelor, câte una pe IP.</li>
+      <li><b>Redirecționarea către plată.</b></li>
+      <li><b>Emiterea biletului</b> după plata confirmată, legat securizat de cumpărător, cu mai multe căi de verificare în backend.</li>
+    </ol>
+    <p>Provocarea reală este infrastructura care primește un număr foarte mare de vizitatori într-un timp foarte scurt. Ea se planifică din timp, împreună cu furnizorii de cloud și cu companiile ale căror produse le folosim pentru găzduire, baze de date, securitate și protecție anti-bot. Fiecare pas cere atenție, iar o planificare bună face ca totul să fie pregătit în ziua lansării.</p>
+  </section>
+
+  <section>
+    <h2>Primele șase luni</h2>
+    <table class="road">
+      <tr><th>Luna</th><th>Platforma de ticketing și revânzare</th><th>Platforma de organizare</th></tr>
+      <tr><td class="m">1</td><td colspan="2"><b>Fundații.</b> Arhitectura, modelul de date preluat din prototip, mediile de dezvoltare și test, monitorizarea; integrarea cu procesatorul de plăți existent.</td></tr>
+      <tr><td class="m">2</td><td><b>Backend și securitate.</b> Stoc, rezervări, comenzi, conturi; plata și emiterea biletelor; coada și filtrele anti&#8209;bot.</td><td class="idle">—</td></tr>
+      <tr><td class="m">3</td><td><b>Revânzare și interfață.</b> Revânzarea cu plafon și comision; interfața pentru cumpărători; email, PDF, Wallet; scanarea.</td><td><b>Planificare.</b> Specificațiile, împreună cu echipa NIBIRU; modelul de date, rolurile și permisiunile.</td></tr>
+      <tr><td class="m">4</td><td><b>Testare în etape.</b> Teste de încărcare la 10.000, apoi 100.000 de utilizatori; audit de securitate și remedieri.</td><td><b>Backend și securitate.</b> API-ul consolei, aprobări, audit, acreditări; integrări cu plăți, facturare, calendar.</td></tr>
+      <tr><td class="m">5</td><td><b>Pregătirea producției.</b> Mediul de producție, procedurile pentru ziua lansării, monitorizarea și alertele.</td><td><b>Interfață și asistent.</b> Consola: evenimente, valuri de vânzare, echipe, ture, acreditări, control live; asistentul AI.</td></tr>
+      <tr class="mark"><td class="m">6</td><td colspan="2"><b>Testare finală și lansare.</b> Testare cu echipa NIBIRU și cu utilizatori reali, remedieri, repetiție generală, apoi lansarea întregii platforme în producție și primul eveniment real în vânzare.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Echipa</h2>
+    <table class="team">
+            <tr><td class="name">Sebastian Irinciuc</td><td>Viziune, plan și priorități; relația cu NIBIRU; coordonează construcția</td></tr>
+      <tr><td class="name">Lead backend și plăți</td><td>Baza de date, comenzi, integrarea plăților, facturare</td></tr>
+      <tr><td class="name">Inginer securitate și fiabilitate</td><td>Sala de așteptare, protecția anti-bot, infrastructura, testele de încărcare</td></tr>
+      <tr><td class="name">Inginer platformă de ticketing</td><td>Tot ce vede cumpărătorul: achiziție, bilete, revânzare, scanare</td></tr>
+      <tr><td class="name">Inginer platformă de organizare</td><td>Consola: evenimente, echipe, acces, decontări, asistentul AI</td></tr>
+    </table>
+  </section>
+
+  <footer><span>New Horizon · document confidențial</span><span>Plățile din prototip sunt simulate.</span></footer>
+</div>
+<div class="page">
+  <header>
+    <div class="logo"><i></i>New Horizon</div>
+    <div class="meta">Sebastian Irinciuc · decembrie 2026<br>Prototip: nibiru-ticket-demo.vercel.app</div>
+  </header>
+
+  <div class="me">
+    <h1>Sebastian Irinciuc</h1>
+    <p class="intro">Trei proiecte care arată cum lucrez: verific fiecare cifră până la sursă, construiesc de la zero și duc un produs până la utilizatori.</p>
+  </div>
+
+  <div class="work">
+    <div class="item">
+      <div class="fig">100×<small>precizie mai mare a cifrelor: de la ordinul milioanelor de euro la ordinul zecilor de mii</small></div>
+      <div>
+        <p class="org">Nestlé</p>
+        <h3>Auditul platformei globale de achiziții și decizie</h3>
+        <p>Am auditat platforma de management și decizie pentru achizițiile din producție, în care rula întreaga rețea globală Nestlé și din care acționarii își luau cifrele pentru deciziile strategice și pentru audituri.</p>
+        <p>Am verificat fiecare cifră afișată: sursa, formula folosită și definiția. Am găsit mai multe calcule greșite. În unele regiuni, formulele preluau date din tabelele greșite, iar diferența dintre datele reale și cele afișate ajungea la sute de mii de euro. După audit, platforma a devenit de două ordine de mărime mai precisă.</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="fig">1 mil. €+<small>investiții potențiale oferite din mai multe surse</small></div>
+      <div>
+        <p class="org">OrionLinks · <a href="https://orion-links.com">orion-links.com</a></p>
+        <h3>Un startup deep-tech construit de unul singur</h3>
+        <p>Am construit singur întregul startup: produsul, discuțiile cu clienții și cu partenerii, relația cu investitorii. Mai multe surse mi-au oferit investiții potențiale de peste 1 milion de euro.</p>
+      </div>
+    </div>
+    <div class="item">
+      <div class="fig">−70%<small>costul de operare per utilizator: de la 6&nbsp;€ la 1,7&nbsp;€ pe săptămână</small></div>
+      <div>
+        <p class="org">FlashCardz · <a href="https://flash-cardz.com">flash-cardz.com</a></p>
+        <h3>Aplicație web și iOS pentru studenți</h3>
+        <p>FlashCardz îi ajută pe studenți să învețe și să treacă peste fiecare dificultate a pregătirii pentru examen. Am răspuns tuturor obiecțiilor pe care le aveau utilizatorii la primul contact cu aplicația, am lansat-o și am redus costul de operare per utilizator cu 70%.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer><span>New Horizon · document confidențial</span><span>2 / 2</span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fafaf7" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>New Horizon · Bilete (prototip)</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="protobar"><a href="#/demo"><b>Prototip</b> · plăți simulate, nu folosi carduri reale</a></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#/" aria-label="New Horizon, acasă">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#111214"/><path d="M14 40a18 18 0 0 1 36 0z" fill="#FF5A1F"/><rect x="10" y="40" width="44" height="3" rx="1.5" fill="#FAFAF7"/><rect x="18" y="47" width="28" height="3" rx="1.5" fill="#FAFAF7" fill-opacity=".45"/></svg>
+        <span class="wm">new horizon</span><span class="area" id="area" hidden></span>
+      </a>
+      <nav id="nav"></nav>
+      <a class="orgbtn" id="orgbtn" href="/uan/" hidden></a>
+      <div class="lang" id="lang" role="group"></div>
+    </div>
+  </header>
+  <a class="orgstrip" id="orgstrip" href="/uan/" hidden></a>
+  <main id="app"></main>
+  <footer class="foot">
+    <div class="wrap">
+      <div class="links">
+        <a href="#/info">Cum funcționează</a>
+        <a href="#/demo">Ghid demo</a>
+        <a href="/uan/">Pentru organizatori</a>
+        <a href="/uan/#/gate">Scanner poartă</a>
+      </div>
+      <p class="fine">New Horizon este un prototip de platformă de ticketing. Plățile sunt simulate și niciun bilet nu este valabil la eveniment.
+        Beach, Please! și NIBIRU sunt folosite doar ca exemple; acesta nu este magazinul lor oficial de bilete.</p>
+    </div>
+  </footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
