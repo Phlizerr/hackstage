@@ -802,3 +802,6 @@ details.tstruct > summary::after { content: ' +'; color: var(--muted); } details
 @media (max-width: 959px) { .u-ask { flex: none; margin-top: 0; border: 0; padding: 8px 10px; } .ev-ask span { display: none; } .ev-ask { padding: 6px 8px; } }
 .u-askm { padding: 6px 9px; } .u-askm svg { width: 17px; height: 17px; color: var(--sun); }
 @media (max-width: 959px) { .u-nav .u-ask { display: none; } }
+.ev-bar .grow { flex: 1; }
+.ev-bar .ev-ask { position: static; flex: none; margin-left: 0; color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); }
+.ev-bar .ev-ask:hover { border-color: var(--ink); }
