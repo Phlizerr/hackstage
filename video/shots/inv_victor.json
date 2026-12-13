@@ -1,0 +1,32 @@
+{
+ "name": "inv_victor",
+ "full": true,
+ "dsf": 2,
+ "url": "http://localhost:8787/uan/#/e/beach-please-2027/facturi",
+ "scrollX": 0,
+ "scrollY": 0,
+ "docW": 1280,
+ "docH": 1612,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "row": {
+   "x": 305.4,
+   "y": 824.2,
+   "w": 917.2,
+   "h": 60
+  },
+  "ok": {
+   "x": 986.7,
+   "y": 776.7,
+   "w": 137.3,
+   "h": 36
+  },
+  "kpis": {
+   "x": 286.4,
+   "y": 195.9,
+   "w": 955.2,
+   "h": 75
+  }
+ }
+}

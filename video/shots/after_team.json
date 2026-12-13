@@ -1,0 +1,32 @@
+{
+ "name": "after_team",
+ "full": true,
+ "dsf": 2,
+ "url": "http://localhost:8787/uan/#/e/beach-please-2027/echipe/b4420bed-affa-4dac-ac62-bd690a72c935",
+ "scrollX": 0,
+ "scrollY": 0,
+ "docW": 1280,
+ "docH": 2396,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "dec": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 2396.3
+  },
+  "task": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 2396.3
+  },
+  "bani": {
+   "x": 286.4,
+   "y": 1560.7,
+   "w": 591.4,
+   "h": 485
+  }
+ }
+}

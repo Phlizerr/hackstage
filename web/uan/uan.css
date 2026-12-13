@@ -686,7 +686,8 @@ details.tstruct > summary::after { content: ' +'; color: var(--muted); } details
 .ps-head .tiny { margin-top: 2px; }
 .ps-chain { margin: 14px 0 0; padding: 8px 12px; background: var(--sunken); border-radius: 12px; }
 .ps-contact { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-.ps-contact .btn { flex: 1 1 120px; }
+.ps-contact .btn { flex: 1 1 120px; white-space: nowrap; }
+.ps-contact .btn.primary { flex-basis: 170px; }
 .ps-dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 14px 0 6px; font-size: 14px; }
 .ps-dl dt { color: var(--muted); }
 .ps-dl dd { margin: 0; overflow-wrap: anywhere; }
@@ -805,3 +806,7 @@ details.tstruct > summary::after { content: ' +'; color: var(--muted); } details
 .ev-bar .grow { flex: 1; }
 .ev-bar .ev-ask { position: static; flex: none; margin-left: 0; color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); }
 .ev-bar .ev-ask:hover { border-color: var(--ink); }
+
+/* Home's "Te așteaptă" sits in a narrow column on laptops: the request's buttons go under its text there, as on phones */
+.reqs { container-type: inline-size; }
+@container (max-width: 440px) { .req { flex-wrap: wrap; } .req-acts { width: 100%; padding-left: 44px; } }

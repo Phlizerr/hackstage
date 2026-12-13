@@ -1,0 +1,26 @@
+{
+ "name": "after_victor_home",
+ "full": true,
+ "dsf": 2,
+ "url": "http://localhost:8787/uan/",
+ "scrollX": 0,
+ "scrollY": 0,
+ "docW": 1280,
+ "docH": 1691,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "h": {
+   "x": 888.7,
+   "y": 408.8,
+   "w": 352.9,
+   "h": 26.4
+  },
+  "req": {
+   "x": 888.7,
+   "y": 449.2,
+   "w": 352.9,
+   "h": 253.2
+  }
+ }
+}

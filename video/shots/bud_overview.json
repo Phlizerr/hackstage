@@ -1,0 +1,32 @@
+{
+ "name": "bud_overview",
+ "full": true,
+ "dsf": 2,
+ "url": "http://localhost:8787/uan/#/e/beach-please-2027/buget",
+ "scrollX": 0,
+ "scrollY": 0,
+ "docW": 1280,
+ "docH": 2888,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "kpis": {
+   "x": 286.4,
+   "y": 261.9,
+   "w": 955.2,
+   "h": 96
+  },
+  "prod": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 2887.7
+  },
+  "move": {
+   "x": 953.5,
+   "y": 530.9,
+   "w": 96.6,
+   "h": 36
+  }
+ }
+}

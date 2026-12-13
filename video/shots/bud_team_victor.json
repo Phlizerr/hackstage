@@ -1,0 +1,20 @@
+{
+ "name": "bud_team_victor",
+ "full": true,
+ "dsf": 2,
+ "url": "http://localhost:8787/uan/#/e/beach-please-2027/echipe/b4420bed-affa-4dac-ac62-bd690a72c935",
+ "scrollX": 0,
+ "scrollY": 0,
+ "docW": 1280,
+ "docH": 2230,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "bani": {
+   "x": 893.8,
+   "y": 606.6,
+   "w": 347.9,
+   "h": 656.1
+  }
+ }
+}

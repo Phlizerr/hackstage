@@ -1,0 +1,26 @@
+{
+ "name": "inv_capture_sheet",
+ "full": false,
+ "dsf": 2,
+ "url": "http://localhost:8787/uan/#/e/beach-please-2027/facturi",
+ "scrollX": 0,
+ "scrollY": 812,
+ "docW": 1280,
+ "docH": 1659,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "modal": {
+   "x": 120,
+   "y": 844,
+   "w": 1040,
+   "h": 736
+  },
+  "img": {
+   "x": 146,
+   "y": 872,
+   "w": 501.5,
+   "h": 668.7
+  }
+ }
+}

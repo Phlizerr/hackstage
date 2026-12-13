@@ -1,0 +1,32 @@
+{
+ "name": "role_lineup_irina",
+ "full": true,
+ "dsf": 2,
+ "url": "http://localhost:8787/uan/#/e/beach-please-2027/artisti",
+ "scrollX": 0,
+ "scrollY": 0,
+ "docW": 1280,
+ "docH": 2161,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "tabs": {
+   "x": 286.4,
+   "y": 89.9,
+   "w": 955.2,
+   "h": 44
+  },
+  "sub": {
+   "x": 286.4,
+   "y": 143.9,
+   "w": 955.2,
+   "h": 36
+  },
+  "fee1": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 2161.5
+  }
+ }
+}

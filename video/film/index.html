@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: Geist; src: url(fonts/Geist-Variable.woff2) format('woff2'); font-weight: 100 900; font-display: block; }
+  @font-face { font-family: "Geist Mono"; src: url(fonts/GeistMono-Variable.woff2) format('woff2'); font-weight: 100 900; font-display: block; }
+  html,body{margin:0;background:#000;overflow:hidden}
+  #film{position:relative;overflow:hidden;background:#f6f4ef;font-family:Geist;-webkit-font-smoothing:antialiased}
+  #bg{position:absolute;left:0;top:0}
+  #world{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+  #grain{position:absolute;inset:-200px;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  img{user-select:none}
+</style></head>
+<body>
+<div id="film"><canvas id="bg"></canvas><div id="world"></div><div id="grain"></div></div>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="kit.js"></script>
+<script src="scenes/hook.js"></script>
+<script src="scenes/chrome.js"></script>
+<script src="scenes/c1_org.js"></script>
+<script src="scenes/c2_roles.js"></script>
+<script src="scenes/c3_docs.js"></script>
+<script src="scenes/c4_tasks.js"></script>
+<script src="scenes/c5_budget.js"></script>
+<script src="scenes/c6_papers.js"></script>
+<script src="scenes/c7_scan.js"></script>
+<script src="scenes/c8_telegram.js"></script>
+<script src="scenes/c9_ai.js"></script>
+<script src="scenes/outro.js"></script>
+<script>
+  FILM.fonts = ['400 100px Geist', '500 100px Geist', '600 100px Geist', '650 100px Geist', '700 100px Geist', '500 100px "Geist Mono"', '600 100px "Geist Mono"'];
+  FILM.BG = {
+    states: {
+      D0: { base: '#111214', blobs: [['#3a1a0c', .55], ['#1b1d24', .8], ['#2b1408', .45], ['#191a20', .7]], dots: 'rgba(255,255,255,.035)' },
+      L0: { base: '#f4f2ec', blobs: [['#ffe2d2', .6], ['#eef2dc', .55], ['#efe9df', .7], ['#ffffff', .65]], dots: 'rgba(17,18,20,.045)' },
+    },
+    start: 'D0',
+    flows: [[9.05, 10.35, 'D0', 'L0', [960, 470]]],
+    fringe: ['#ff5a1f', '#ffb48c', '#ffe9df'],
+  };
+  // wait for every screenshot before the film says it is ready
+  const imgs = () => Promise.all([...document.images].map((i) => i.complete && i.naturalWidth ? 1 : new Promise((r) => { i.onload = i.onerror = r; })));
+  const start0 = FILM.start;
+  FILM.start = async (o) => { await start0(o); const seek = window.__seek, comp = window.__comp; window.__comp = undefined; await imgs(); await seek(0); window.__comp = comp; };
+  FILM.start({ dur: K.DUR, fps: 30 });
+</script>
+</body></html>

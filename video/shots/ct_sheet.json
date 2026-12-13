@@ -1,0 +1,20 @@
+{
+ "name": "ct_sheet",
+ "full": false,
+ "dsf": 2,
+ "url": "http://localhost:8787/uan/#/e/beach-please-2027/contracte",
+ "scrollX": 0,
+ "scrollY": 0,
+ "docW": 1280,
+ "docH": 1061,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "modal": {
+   "x": 380,
+   "y": 100.3,
+   "w": 520,
+   "h": 599.5
+  }
+ }
+}

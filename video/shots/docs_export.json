@@ -1,0 +1,26 @@
+{
+ "name": "docs_export",
+ "full": false,
+ "dsf": 2,
+ "url": "http://localhost:8787/uan/#/docs/ac97d59f-4797-4718-93e7-baf05b2be87f",
+ "scrollX": 0,
+ "scrollY": 0,
+ "docW": 1280,
+ "docH": 1446,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "menu": {
+   "x": 981.6,
+   "y": 59,
+   "w": 270,
+   "h": 302
+  },
+  "more": {
+   "x": 1203.6,
+   "y": 27,
+   "w": 38,
+   "h": 26
+  }
+ }
+}

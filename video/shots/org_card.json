@@ -1,0 +1,20 @@
+{
+ "name": "org_card",
+ "full": false,
+ "dsf": 2,
+ "url": "http://localhost:8787/uan/#/oameni",
+ "scrollX": 0,
+ "scrollY": 0,
+ "docW": 1280,
+ "docH": 800,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "modal": {
+   "x": 380,
+   "y": 63.9,
+   "w": 520,
+   "h": 672.3
+  }
+ }
+}

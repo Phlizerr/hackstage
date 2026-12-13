@@ -56,7 +56,7 @@ const GROUPS = [['prezentare', tr('Prezentare'), ['prezentare']],
   ['plan', tr('Plan'), ['plan']], ['bani', tr('Buget'), ['buget', 'facturi', 'contracte', 'comenzi', 'banca', 'bani']], ['documente', tr('Documente'), ['documente']],
   ['echipa', tr('Oameni'), ['echipa', 'personal', 'rote']], ['acces', tr('Acces'), ['harta', 'acreditari', 'ture', 'poarta']], ['control', tr('Control'), ['control', 'live']],
   ['bilete', tr('Bilete'), ['bilete', 'vanzare', 'revanzare']], ['detalii', tr('Setări'), ['detalii']]];
-const SUB = { vanzare: tr('Cum cumpără fanii'), revanzare: tr('Revânzare'), bilete: tr('Tipuri și prețuri'), echipa: tr('Echipa ediției'), personal: tr('Personal'), rote: tr('Ture'), ture: tr('Porți'),
+const SUB = { echipe: tr('Echipe'), vanzare: tr('Cum cumpără fanii'), revanzare: tr('Revânzare'), bilete: tr('Tipuri și prețuri'), echipa: tr('Echipa ediției'), personal: tr('Personal'), rote: tr('Ture'), ture: tr('Porți'),
   artisti: tr('Artiști'), program: tr('Program'), advancing: tr('Advancing'), calatorii: tr('Călătorii'), montaj: tr('Montaj'), livrari: tr('Livrări'), echipamente: tr('Echipamente'), comercianti: tr('Comercianți'), sponsori: tr('Sponsori'),
   buget: tr('Prezentare'), contracte: tr('Contracte'), comenzi: tr('Comenzi'), facturi: tr('Facturi'), banca: tr('Bancă'), bani: tr('Încasări bilete'), harta: tr('Hartă'), acreditari: tr('Acreditări'), poarta: tr('Scanare'),
   control: tr('Jurnal și zone'), live: tr('Porți și incidente') };

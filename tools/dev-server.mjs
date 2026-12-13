@@ -298,7 +298,7 @@ http.createServer(async (req, res) => {
   }
   if (u.pathname === '/__sql') { // test helper
     let body = ''; for await (const c of req) body += c;
-    const r = await serial(() => db.query(body)); res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify(r.rows));
+    try { const r = await serial(() => db.query(body)); res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify(r.rows)); } catch (e) { res.writeHead(400, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ error: e.message })); }
   }
   if (u.pathname === '/uan') { res.writeHead(301, { Location: '/uan/' }); return res.end(); }
   let p = join(WEB, u.pathname === '/' ? 'index.html' : u.pathname);

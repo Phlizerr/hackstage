@@ -1,0 +1,26 @@
+{
+ "name": "ct_list",
+ "full": true,
+ "dsf": 2,
+ "url": "http://localhost:8787/uan/#/e/beach-please-2027/contracte",
+ "scrollX": 0,
+ "scrollY": 0,
+ "docW": 1280,
+ "docH": 1061,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "scena": {
+   "x": 305.4,
+   "y": 399.5,
+   "w": 917.2,
+   "h": 70
+  },
+  "kpis": {
+   "x": 286.4,
+   "y": 195.9,
+   "w": 955.2,
+   "h": 75
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "name": "docs_history",
+ "full": false,
+ "dsf": 2,
+ "url": "http://localhost:8787/uan/#/docs/ac97d59f-4797-4718-93e7-baf05b2be87f",
+ "scrollX": 0,
+ "scrollY": 0,
+ "docW": 1280,
+ "docH": 1877,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "side": {
+   "x": 901.6,
+   "y": 400.4,
+   "w": 340,
+   "h": 768
+  },
+  "diff": {
+   "x": 918.6,
+   "y": 778.7,
+   "w": 306,
+   "h": 440
+  },
+  "ins": {
+   "x": 931.6,
+   "y": 1249.7,
+   "w": 281.6,
+   "h": 54
+  }
+ }
+}

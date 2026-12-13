@@ -1,0 +1,26 @@
+{
+ "name": "ai_s01",
+ "full": false,
+ "dsf": 2,
+ "url": "https://uan-nine.vercel.app/uan/#/e/beach-please-2027/plan",
+ "scrollX": 0,
+ "scrollY": 0,
+ "docW": 1280,
+ "docH": 7197,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "panel": {
+   "x": 860,
+   "y": 0,
+   "w": 420,
+   "h": 800
+  },
+  "chat": {
+   "x": 875,
+   "y": 76,
+   "w": 391,
+   "h": 627.4
+  }
+ }
+}

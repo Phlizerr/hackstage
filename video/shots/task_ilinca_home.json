@@ -1,0 +1,26 @@
+{
+ "name": "task_ilinca_home",
+ "full": true,
+ "dsf": 2,
+ "url": "http://localhost:8787/uan/",
+ "scrollX": 0,
+ "scrollY": 0,
+ "docW": 1280,
+ "docH": 997,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "todo": {
+   "x": 305.4,
+   "y": 454.9,
+   "w": 544.3,
+   "h": 67
+  },
+  "h": {
+   "x": 286.4,
+   "y": 408.8,
+   "w": 582.3,
+   "h": 27.1
+  }
+ }
+}

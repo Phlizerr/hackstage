@@ -1,0 +1,20 @@
+{
+ "name": "po_list",
+ "full": true,
+ "dsf": 2,
+ "url": "http://localhost:8787/uan/#/e/beach-please-2027/comenzi",
+ "scrollX": 0,
+ "scrollY": 0,
+ "docW": 1280,
+ "docH": 2111,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "po1": {
+   "x": 303.4,
+   "y": 1947.9,
+   "w": 921.2,
+   "h": 94
+  }
+ }
+}

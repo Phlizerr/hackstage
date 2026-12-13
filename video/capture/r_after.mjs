@@ -1,0 +1,30 @@
+const EV = '#/e/beach-please-2027';
+const close = async (A) => { const c = A.p.locator('.modal [data-close], .modal button', { hasText: /Închide|Anulează/ }); if (await c.count()) await c.first().click(); else await A.p.keyboard.press('Escape'); await A.wait(400); };
+export default async (A) => {
+  const PROD = await A.team('Producție și site'), PAGE = await A.page('Ședința din 7 decembrie');
+  await A.signIn('Producție și site', 'Victor Enache');
+  await A.shot('after_victor_home', { full: true, rects: { h: { text: 'Te așteaptă', within: 'h2' } } });
+  await A.go(EV + '/facturi', 1500);
+  await A.shot('inv_victor', { full: true, rects: { row: { text: 'SCP 0442', within: '.invrow' }, ok: '[data-ok]', kpis: '.kpis' } });
+  const cap = A.p.locator('details', { hasText: 'Documente trimise' });
+  if (await cap.count()) { await cap.locator('summary').click(); await A.wait(300); await A.p.locator('.capr', { hasText: 'Scena Pro' }).first().click(); await A.wait(1500);
+    await A.shot('inv_capture_sheet', { rects: { modal: '.modal, [role=dialog]', img: '.modal img, .modal canvas, .modal iframe' } }); await close(A); }
+  await A.go(EV + '/contracte', 1500);
+  await A.p.locator('.krow', { hasText: 'Scena Pro' }).first().click(); await A.wait(900);
+  await A.shot('ct_sheet_after', { rects: { modal: '.modal, [role=dialog]', t2: { text: '40% la începutul', within: '.modal div' } } });
+  await close(A);
+  await A.go(EV + '/comenzi', 1500);
+  await A.shot('po_list', { full: true, rects: { po1: { text: 'PO-0001', within: '.porow' } } });
+  await A.p.locator('.porow', { hasText: 'PO-0001' }).first().click(); await A.wait(900);
+  await A.shot('po_sheet', { rects: { modal: '.modal, [role=dialog]' } });
+  await close(A);
+  await A.go(EV + '/echipe/' + PROD, 1500);
+  await A.shot('after_team', { full: true, rects: { dec: { text: 'turnurile de delay', within: 'li, .card div, div' }, task: { text: 'turnurilor de delay', within: 'li, div' }, bani: { text: 'Bani', within: '.card, section' } } });
+  await A.go('#/docs/' + PAGE, 1500);
+  await A.shot('task_after_tick', { full: true, rects: { line: { text: 'turnurilor de delay', within: '.blk' } } });
+  await A.go(EV + '/buget', 1500);
+  await A.shot('bud_after', { full: true, rects: { moves: { text: 'A doua ambulanță', within: 'div' } } });
+  await A.signIn(null, 'Mihai Dobre');
+  await A.go(EV + '/facturi', 1500);
+  await A.shot('inv_mihai', { full: true, rects: { row: { text: 'SCP 0442', within: '.invrow' }, kpis: '.kpis' } });
+};

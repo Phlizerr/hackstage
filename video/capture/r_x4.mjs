@@ -1,0 +1,1 @@
+export default async (A) => { await A.signIn('Producție și site', 'Victor Enache'); await A.shot('after_victor_home', { full: true, rects: { h: { text: 'Te așteaptă', within: 'h2' }, req: '.reqs' } }); };

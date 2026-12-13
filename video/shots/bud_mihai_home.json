@@ -1,0 +1,26 @@
+{
+ "name": "bud_mihai_home",
+ "full": true,
+ "dsf": 2,
+ "url": "http://localhost:8787/uan/",
+ "scrollX": 0,
+ "scrollY": 0,
+ "docW": 1280,
+ "docH": 1419,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "req": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 1418.6
+  },
+  "h": {
+   "x": 888.7,
+   "y": 128.4,
+   "w": 352.9,
+   "h": 26.4
+  }
+ }
+}

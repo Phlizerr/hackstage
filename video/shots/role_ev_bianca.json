@@ -1,0 +1,32 @@
+{
+ "name": "role_ev_bianca",
+ "full": false,
+ "dsf": 2,
+ "url": "http://localhost:8787/uan/#/e/beach-please-2027",
+ "scrollX": 0,
+ "scrollY": 0,
+ "docW": 1280,
+ "docH": 1715,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "tabs": {
+   "x": 286.4,
+   "y": 89.9,
+   "w": 955.2,
+   "h": 44
+  },
+  "bar": {
+   "x": 286.4,
+   "y": 22,
+   "w": 955.2,
+   "h": 55.9
+  },
+  "nav": {
+   "x": 12,
+   "y": 66,
+   "w": 224,
+   "h": 266
+  }
+ }
+}

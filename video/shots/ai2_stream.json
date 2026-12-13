@@ -1,0 +1,118 @@
+{
+ "log": [
+  {
+   "t": 405,
+   "len": 78
+  },
+  {
+   "t": 9784,
+   "len": 151
+  },
+  {
+   "t": 10190,
+   "len": 264
+  },
+  {
+   "t": 10595,
+   "len": 319
+  },
+  {
+   "t": 11000,
+   "len": 397
+  },
+  {
+   "t": 11406,
+   "len": 494
+  },
+  {
+   "t": 11812,
+   "len": 569
+  },
+  {
+   "t": 12219,
+   "len": 655
+  },
+  {
+   "t": 12624,
+   "len": 769
+  },
+  {
+   "t": 13032,
+   "len": 865
+  },
+  {
+   "t": 13454,
+   "len": 917
+  },
+  {
+   "t": 13859,
+   "len": 1042
+  },
+  {
+   "t": 14266,
+   "len": 1113
+  },
+  {
+   "t": 14674,
+   "len": 1212
+  },
+  {
+   "t": 15080,
+   "len": 1303
+  },
+  {
+   "t": 15486,
+   "len": 1382
+  },
+  {
+   "t": 15893,
+   "len": 1475
+  },
+  {
+   "t": 16298,
+   "len": 1576
+  },
+  {
+   "t": 23187,
+   "len": 2844
+  }
+ ],
+ "blocks": [
+  {
+   "cls": "msg me",
+   "y": 80,
+   "h": 65.5,
+   "x": 932.625,
+   "w": 329.375,
+   "t": "Ce urmează pentru Producție și site în următoarele două săptămâni?"
+  },
+  {
+   "cls": "msg ai",
+   "y": 155.5,
+   "h": 935.5,
+   "x": 879,
+   "w": 329.375,
+   "t": "Victor, în următoarele două săptămâni producția nu are niciun pas propriu cu ter"
+  },
+  {
+   "cls": "nsteps",
+   "y": 1101,
+   "h": 316,
+   "x": 879,
+   "w": 383,
+   "t": "Manager\nVerifică cu Mihai bugetul de producție azi\nȘedința de buget e mâine, 14 "
+  },
+  {
+   "cls": "acards",
+   "y": 1427,
+   "h": 749.96875,
+   "x": 879,
+   "w": 383,
+   "t": "CALENDAR\nTermen nou pentru contractul cu firma de pază\nTermenul de 20 noiembrie "
+  }
+ ],
+ "chat": {
+  "sh": 2105,
+  "ch": 497
+ }
+}

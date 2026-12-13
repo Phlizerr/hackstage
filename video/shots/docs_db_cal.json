@@ -1,0 +1,20 @@
+{
+ "name": "docs_db_cal",
+ "full": true,
+ "dsf": 2,
+ "url": "http://localhost:8787/uan/#/docs/562c95f3-f928-4f55-98d3-bee57791283f",
+ "scrollX": 0,
+ "scrollY": 0,
+ "docW": 1280,
+ "docH": 1146,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "tabs": {
+   "x": 582.4,
+   "y": 267.4,
+   "w": 659.2,
+   "h": 36
+  }
+ }
+}

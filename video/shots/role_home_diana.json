@@ -1,0 +1,32 @@
+{
+ "name": "role_home_diana",
+ "full": false,
+ "dsf": 2,
+ "url": "http://localhost:8787/uan/",
+ "scrollX": 0,
+ "scrollY": 0,
+ "docW": 1280,
+ "docH": 1065,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "nav": {
+   "x": 12,
+   "y": 66,
+   "w": 224,
+   "h": 228
+  },
+  "side": {
+   "x": 0,
+   "y": 0,
+   "w": 248,
+   "h": 800
+  },
+  "main": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 1065.3
+  }
+ }
+}

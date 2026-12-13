@@ -1,0 +1,26 @@
+{
+ "name": "org_search",
+ "full": false,
+ "dsf": 2,
+ "url": "http://localhost:8787/uan/#/oameni",
+ "scrollX": 0,
+ "scrollY": 0,
+ "docW": 1280,
+ "docH": 800,
+ "vw": 1280,
+ "vh": 800,
+ "rects": {
+  "search": {
+   "x": 286.4,
+   "y": 132.7,
+   "w": 756.5,
+   "h": 48
+  },
+  "results": {
+   "x": 286.4,
+   "y": 196.7,
+   "w": 955.2,
+   "h": 171
+  }
+ }
+}
